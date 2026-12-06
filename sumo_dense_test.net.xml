@@ -221,10 +221,10 @@
         <lane id=":A18_5_0" index="0" speed="8.33" length="15.00" width="3.50" shape="1.75,1220.29 1.75,1235.29"/>
     </edge>
     <edge id=":A19_0" function="internal">
-        <lane id=":A19_0_0" index="0" speed="6.36" length="8.47" width="3.50" shape="3.50,1307.54 1.20,1307.21 -0.44,1306.23 -1.42,1304.59 -1.75,1302.29"/>
+        <lane id=":A19_0_0" index="0" speed="6.36" length="19.07" width="3.50" shape="10.00,1307.54 8.80,1307.51 7.66,1307.41 6.58,1307.25 5.57,1307.02 4.63,1306.73 3.75,1306.37 2.94,1305.95 2.19,1305.46 1.50,1304.90 0.89,1304.29 0.33,1303.60 -0.16,1302.85 -0.58,1302.04 -0.94,1301.16 -1.23,1300.22 -1.46,1299.21 -1.62,1298.13 -1.72,1296.99 -1.75,1295.79"/>
     </edge>
     <edge id=":A19_1" function="internal">
-        <lane id=":A19_1_0" index="0" speed="4.08" length="2.82" width="3.50" shape="1.75,1302.29 1.86,1303.06 2.19,1303.60 2.73,1303.93 3.50,1304.04"/>
+        <lane id=":A19_1_0" index="0" speed="4.08" length="13.39" width="3.50" shape="1.75,1295.79 1.77,1296.64 1.84,1297.44 1.96,1298.19 2.12,1298.90 2.32,1299.56 2.57,1300.18 2.87,1300.75 3.21,1301.27 3.60,1301.75 4.04,1302.19 4.52,1302.58 5.04,1302.92 5.61,1303.22 6.23,1303.47 6.89,1303.67 7.60,1303.83 8.35,1303.95 9.15,1304.02 10.00,1304.04"/>
     </edge>
     <edge id=":A2_0" function="internal">
         <lane id=":A2_0_0" index="0" speed="8.33" length="15.00" width="3.50" shape="-1.75,136.52 -1.75,121.52"/>
@@ -14349,16 +14349,16 @@
         <lane id="A18A17_0" index="0" speed="8.33" length="58.04" width="3.50" shape="-1.75,1220.29 -1.75,1162.25"/>
     </edge>
     <edge id="A18A19" from="A18" to="A19" priority="1">
-        <lane id="A18A19_0" index="0" speed="8.33" length="67.00" width="3.50" shape="1.75,1235.29 1.75,1302.29"/>
+        <lane id="A18A19_0" index="0" speed="8.33" length="60.50" width="3.50" shape="1.75,1235.29 1.75,1295.79"/>
     </edge>
     <edge id="A18B18" from="A18" to="B18" priority="1">
         <lane id="A18B18_0" index="0" speed="8.33" length="74.38" width="3.50" shape="7.50,1226.04 81.88,1226.04"/>
     </edge>
     <edge id="A19A18" from="A19" to="A18" priority="1">
-        <lane id="A19A18_0" index="0" speed="8.33" length="67.00" width="3.50" shape="-1.75,1302.29 -1.75,1235.29"/>
+        <lane id="A19A18_0" index="0" speed="8.33" length="60.50" width="3.50" shape="-1.75,1295.79 -1.75,1235.29"/>
     </edge>
     <edge id="A19B19" from="A19" to="B19" priority="1">
-        <lane id="A19B19_0" index="0" speed="8.33" length="78.38" width="3.50" shape="3.50,1304.04 81.88,1304.04"/>
+        <lane id="A19B19_0" index="0" speed="8.33" length="71.88" width="3.50" shape="10.00,1304.04 81.88,1304.04"/>
     </edge>
     <edge id="A1A0" from="A1" to="A0" priority="1">
         <lane id="A1A0_0" index="0" speed="8.33" length="49.55" width="3.50" shape="-1.75,53.05 -1.75,3.50"/>
@@ -14553,7 +14553,7 @@
         <lane id="B18C18_0" index="0" speed="8.33" length="60.70" width="3.50" shape="96.88,1226.04 157.58,1226.04"/>
     </edge>
     <edge id="B19A19" from="B19" to="A19" priority="1">
-        <lane id="B19A19_0" index="0" speed="8.33" length="78.38" width="3.50" shape="81.88,1307.54 3.50,1307.54"/>
+        <lane id="B19A19_0" index="0" speed="8.33" length="71.88" width="3.50" shape="81.88,1307.54 10.00,1307.54"/>
     </edge>
     <edge id="B19B18" from="B19" to="B18" priority="1">
         <lane id="B19B18_0" index="0" speed="8.33" length="63.00" width="3.50" shape="87.63,1298.29 87.63,1235.29"/>
@@ -19125,7 +19125,7 @@
         <request index="4" response="000000" foes="000010" cont="0"/>
         <request index="5" response="000000" foes="001110" cont="0"/>
     </junction>
-    <junction id="A19" type="priority" x="0.00" y="1305.79" incLanes="B19A19_0 A18A19_0" intLanes=":A19_0_0 :A19_1_0" shape="3.50,1309.29 3.50,1302.29 -3.50,1302.29 -2.93,1305.72 -2.21,1307.00 -1.21,1308.00 0.07,1308.72 1.64,1309.15">
+    <junction id="A19" type="priority" x="0.00" y="1305.79" incLanes="B19A19_0 A18A19_0" intLanes=":A19_0_0 :A19_1_0" shape="-10.00,1295.79 -10.00,1315.79 10.00,1315.79 10.00,1295.79" customShape="1">
         <request index="0" response="00" foes="00" cont="0"/>
         <request index="1" response="00" foes="00" cont="0"/>
     </junction>
