@@ -12,7 +12,6 @@ __pycache__/
 /models/*
 !/models/ppo_traffic_speed.zip
 !/models/ppo_route_steering.zip
-!/models/sac_signals.zip
 !/models/sac_dense_traffic.zip
 
 # Local shortcuts and planning documents
