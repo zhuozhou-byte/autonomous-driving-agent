@@ -1,0 +1,12 @@
+/map/*.osm -text
+/map/*.xml -text
+/map/*.json -text
+/map/validation/*.json -text
+
+/experiments/*.py -text
+/experiments/configs/*.json -text
+/experiments/routes/*.json -text
+/experiments/results/*.json -text
+/experiments/results/evaluation/*.json -text
+/experiments/results/evaluation/teacher/*.json -text
+/experiments/results/evaluation/sac/*.json -text

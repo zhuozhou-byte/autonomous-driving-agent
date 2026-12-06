@@ -1,0 +1,24 @@
+{
+  "source": "OpenStreetMap contributors via Overpass download",
+  "attribution": "https://www.openstreetmap.org/copyright",
+  "bounds": {
+    "minlat": "45.4000000",
+    "minlon": "-75.7150000",
+    "maxlat": "45.4250000",
+    "maxlon": "-75.6800000"
+  },
+  "osm_meta": [
+    {
+      "osm_base": "2026-12-04T05:17:15Z"
+    }
+  ],
+  "raw_sha256": "e08243de745932e19fb512471a3e6a11a8017ab4280a78aca29add8e86595833",
+  "download_date": "2026-12-04",
+  "fallback_speed_kmh": 50,
+  "signals": "SUMO generated static timings, not observed Ottawa timings",
+  "junction_join_exclude": ["901223032", "901223278"],
+  "status": "Independent SUMO QA passed",
+  "boundary_exception": "Preserve OSM segment 76726313#0 to complete the Nicholas/Mackenzie King junction",
+  "source_normalization": "Three stale arrow tags excluded; conditional restrictions specialized to weekday 12:00",
+  "network_sha256": "c67326a0c75ccfbe9cc80792e2af2d4a2f42ff10d8d279e295d53de6dfe4032f"
+}

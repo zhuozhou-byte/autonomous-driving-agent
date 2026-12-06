@@ -1,0 +1,18 @@
+{
+  "network_sha256": "c67326a0c75ccfbe9cc80792e2af2d4a2f42ff10d8d279e295d53de6dfe4032f",
+  "source_movements_checked": 3339,
+  "controllers": 173,
+  "movement_scope": "all external edge pairs",
+  "movement_cases": 3339,
+  "solo_total": 3489,
+  "solo_arrived": 3489,
+  "solo_failed": [],
+  "traffic": {
+    "total": 150,
+    "arrived": 150,
+    "unfinished": [],
+    "collisions": [],
+    "teleports": []
+  },
+  "models_loaded": false
+}
