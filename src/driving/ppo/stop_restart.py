@@ -1,24 +1,33 @@
-from pathlib import Path
+"""Residual PPO on top of the intersection policy for smooth stops and prompt restarts.
+
+Choose ``RUN_MODE`` below, then run ``python src/run.py ppo-stop-restart``.
+"""
+
+from collections import deque
 import hashlib
 import json
 from statistics import fmean, median
-from collections import deque
 
-import train_intersection_ppo as road
-from train_intersection_ppo import PPO, Monitor, gym, np, torch
+import gymnasium as gym
+import numpy as np
+from stable_baselines3 import PPO
+from stable_baselines3.common.monitor import Monitor
+import torch
+
+from driving import paths
+from driving.ppo import intersection as road
 
 # Run
-ROOT = Path(__file__).resolve().parent
 RUN_MODE = 'evaluate'
-BASE_MODEL = ROOT / 'models/ppo_exit_recovery.zip'
+BASE_MODEL = paths.MODELS_DIR / 'ppo_exit_recovery.zip'
 BASE_SHA256 = 'c6b4b591dbc5bf7bed91c9739a90a3013b46b0e170beb6ce97f17fc4316bce31'
 SMOOTH_BRAKING = True
 WARM_START = True
 LOCAL_REWARD_ONLY = True
-SOURCE_MODEL = ROOT / 'models/ppo_smooth_stop.zip'
-MODEL = ROOT / 'models/ppo_smooth_refined.zip'
+SOURCE_MODEL = paths.MODELS_DIR / 'ppo_smooth_stop.zip'
+MODEL = paths.MODELS_DIR / 'ppo_smooth_refined.zip'
 RESUME_MODEL = MODEL if MODEL.exists() else SOURCE_MODEL
-RESULT = ROOT / 'results' / (MODEL.stem + '.json')
+RESULT = paths.RESULTS_DIR / (MODEL.stem + '.json')
 SELECTION = (6_000, 200)
 EVALUATION = {'validation': (2_000, 200), 'test': (10_000, 50),
               'previous_holdout': (30_000, 100), 'fresh': (40_000, 100), 'new': (50_000, 100),
@@ -592,6 +601,3 @@ def main():
     else:
         raise ValueError("Use 'train' or 'evaluate'.")
 
-
-if __name__ == '__main__':
-    main()

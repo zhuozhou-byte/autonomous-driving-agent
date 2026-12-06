@@ -1,12 +1,31 @@
+"""PPO at a signalised MetaDrive intersection (green, red-start and signal curricula).
+
+Choose ``EXPERIMENT`` and ``RUN_MODE`` below, then run ``python src/run.py ppo-intersection``.
+"""
+
 from collections import deque
 import hashlib
 import json
 import logging
 from pathlib import Path
-import sys
 import tempfile
 
-PROJECT_DIR = Path(__file__).resolve().parent
+import gymnasium as gym
+from metadrive import MetaDriveEnv
+from metadrive.component.pgblock.first_block import FirstPGBlock
+from metadrive.component.pgblock.intersection import InterSection
+from metadrive.component.traffic_light.base_traffic_light import BaseTrafficLight
+from metadrive.obs.state_obs import StateObservation
+from metadrive.policy.env_input_policy import EnvInputPolicy
+import numpy as np
+from stable_baselines3 import PPO
+from stable_baselines3.common.callbacks import BaseCallback
+from stable_baselines3.common.monitor import Monitor
+from stable_baselines3.common.utils import get_schedule_fn
+import torch
+
+from driving import paths
+from driving.evaluation import success_summary
 
 # Run
 RUN_MODE = 'evaluate'
@@ -17,11 +36,11 @@ MODEL_NAME = {'baseline': 'ppo_yellow', 'control': 'ppo_pace_control', 'passed_s
               'exit_recovery_pair': 'ppo_exit_recovery', 'green_entry': 'ppo_green_entry'}[EXPERIMENT]
 EXIT_RECOVERY_TRIAL = EXPERIMENT in ('exit_recovery', 'exit_recovery_masked', 'exit_recovery_pair', 'green_entry')
 MASK_PASSED_SIGNAL = EXPERIMENT in ('passed_signal', 'green_entry')
-MODEL_PATH = PROJECT_DIR / 'models' / f'{MODEL_NAME}.zip'
-RESULTS_PATH = PROJECT_DIR / 'results' / f'{MODEL_NAME}.json'
-PAIR_RESULTS_PATH = PROJECT_DIR / 'results' / 'ppo_exit_recovery_pair.json'
+MODEL_PATH = paths.MODELS_DIR / f'{MODEL_NAME}.zip'
+RESULTS_PATH = paths.RESULTS_DIR / f'{MODEL_NAME}.json'
+PAIR_RESULTS_PATH = paths.RESULTS_DIR / 'ppo_exit_recovery_pair.json'
 SOURCE_NAME = 'ppo_exit_recovery.zip' if EXPERIMENT == 'green_entry' else 'ppo_yellow_speed_candidate.zip'
-RESUME_MODEL = (PROJECT_DIR / 'models' / SOURCE_NAME
+RESUME_MODEL = (paths.MODELS_DIR / SOURCE_NAME
                 if EXPERIMENT != 'baseline' and not MODEL_PATH.exists() else None)
 RENDER_EVALUATION = False
 RANDOM_SEED = 42
@@ -130,25 +149,6 @@ REWARD_COLUMN_WIDTH = 40
 REWARD_TABLE_WIDTH = 67
 KMH_PER_MPS = 3.6
 ACTION_SIZE = 2
-
-# Dependencies
-_original_path = sys.path.copy()
-sys.path[:] = [p for p in sys.path if Path(p or '.').resolve() != PROJECT_DIR]
-try:
-    import gymnasium as gym
-    import numpy as np
-    import torch
-    from metadrive import MetaDriveEnv
-    from metadrive.component.pgblock.first_block import FirstPGBlock
-    from metadrive.component.pgblock.intersection import InterSection
-    from metadrive.component.traffic_light.base_traffic_light import BaseTrafficLight
-    from metadrive.obs.state_obs import StateObservation
-    from metadrive.policy.env_input_policy import EnvInputPolicy
-    from stable_baselines3 import PPO
-    from stable_baselines3.common.callbacks import BaseCallback
-    from stable_baselines3.common.monitor import Monitor
-finally:
-    sys.path[:] = _original_path
 
 OBSERVATION_NAMES = (
     'forward_speed', 'lateral_speed', 'lateral_offset', 'heading_sin', 'heading_cos',
@@ -784,7 +784,7 @@ def train():
                         model.set_env(env)
                         rate = LEARNING_RATE if stage == 'green' else SIGNAL_LEARNING_RATE
                         model.learning_rate = rate
-                        model.lr_schedule = lambda _: rate
+                        model.lr_schedule = get_schedule_fn(rate)
                     model.intersection_settings = task_settings()
                     model.training_scenario_seeds = (TRAIN_START_SEED, TRAIN_START_SEED + TRAIN_SCENARIOS - 1)
                     model.resume_source = str(source_path) if RESUME_TRAINING else None
@@ -874,7 +874,7 @@ def evaluate(model, stage='signals', first_seed=TEST_START_SEED, episodes=TEST_E
     for label, key in (('Successful arrival', 'successes'), ('Red-light violations', 'red_light_violations'),
                        ('Collisions', 'collisions'), ('Road / route departures', 'out_of_road'), ('Timeouts', 'timeouts')):
         count = summary[key]
-        print(f'{label}: {count}/{len(results)} ({count / len(results):.1%})')
+        print(success_summary(count, len(results), label))
     if summary['mean_success_seconds'] is not None:
         print(f'Mean successful travel time: {summary["mean_success_seconds"]:.1f} s')
     if summary['mean_success_entry_speed_kmh'] is not None:
@@ -887,7 +887,7 @@ def evaluate(model, stage='signals', first_seed=TEST_START_SEED, episodes=TEST_E
 # Results
 def save_results(model, model_path, rows):
     path = Path(model_path).resolve()
-    model_file = path.relative_to(PROJECT_DIR).as_posix() if path.is_relative_to(PROJECT_DIR) else path.as_posix()
+    model_file = paths.relative_to_project(path)
     episodes = [
         {key: value.item() if isinstance(value, np.generic) else value for key, value in row.items()}
         for row in rows
@@ -986,6 +986,3 @@ def main():
             model.save(str(MODEL_PATH))
     save_results(model, selected_path, rows)
 
-
-if __name__ == '__main__':
-    main()
