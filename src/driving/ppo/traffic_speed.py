@@ -131,13 +131,16 @@ road = steering.sr.road
 
 class TrafficEnv(gym.Env):
     def __init__(self, turn_policy, layout='SCS', map_seed=2200, density=0.0,
-                 training=False, stage='traffic', control=False, sampler_seed=SEED, probe=False):
+                 training=False, stage='traffic', control=False, sampler_seed=SEED, probe=False, simulation=None,
+                 steering_observer=None, speed_limiter=None):
         self.turn_policy = turn_policy
+        self.steering_observer = steering_observer or STEERING_OBSERVE
+        self.speed_limiter = speed_limiter
         self.training, self.stage, self.probe = training, stage, probe
         self.first_map = map_seed
         self.rng = np.random.default_rng(sampler_seed)
         with patch.object(road, 'TRAFFIC_DENSITY', density):
-            self.sim = steering.maps.RouteMapEnv(layout, map_seed, control=control,
+            self.sim = simulation or steering.maps.RouteMapEnv(layout, map_seed, control=control,
                 map_count=TRAIN_MAP_COUNT if training else 1)
         self.observation_space = gym.spaces.Box(-1, 1, (10,), dtype=np.float32)
         self.action_space = gym.spaces.Box(-1, 1, (1,), dtype=np.float32)
@@ -327,6 +330,8 @@ class TrafficEnv(gym.Env):
             target = min(target, max(0.0, safe))
         if conflict_gap < SENSOR_RANGE_M:
             target = min(target, np.sqrt(2 * COMFORT_DECEL * max(0.0, conflict_gap - LEAD_BUFFER_M - REACTION_S * speed)))
+        if self.speed_limiter is not None:
+            target = min(target, self.speed_limiter(self, CRUISE_MPS))
         if self.training and self.stage == 'tracking':
             if sim.steps >= self.target_switch:
                 self.tracking_target = float(self.rng.choice(TRACKING_SPEEDS))
@@ -363,7 +368,7 @@ class TrafficEnv(gym.Env):
         # Standstill brake hold
         if target <= ZERO_TARGET_MPS and old_speed <= STANDSTILL_MPS:
             pedal = min(pedal, -HOLD_BRAKE)
-        turn = float(self.turn_policy.predict(STEERING_OBSERVE(self), deterministic=True)[0][0])
+        turn = float(self.turn_policy.predict(self.steering_observer(self), deterministic=True)[0][0])
         if NPC_TRAFFIC_TRIGGER:
             self.activate_traffic()
         _, _, done, truncated, info = sim.step((turn, pedal))

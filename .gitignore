@@ -11,7 +11,7 @@ __pycache__/
 # Keep only the selected model snapshots
 /models/*
 !/models/ppo_traffic_speed.zip
-!/models/ppo_route_steering.zip
+!/models/ppo_sumo_steering.zip
 !/models/sac_dense_traffic.zip
 
 # Local shortcuts and planning documents
