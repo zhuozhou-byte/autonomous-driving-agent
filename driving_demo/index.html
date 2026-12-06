@@ -14,10 +14,35 @@
 <div class="eyebrow">SAC / SUMO / METADRIVE</div>
 <h1>Driving through changing traffic</h1>
 <p>Continuous turn references, validated SAC driving and one canonical project bundle.</p>
-<div class="subtle">30/30 long-route tests passed &middot; 0 failed &middot; unchanged 44,000-step SAC model &middot; 6 December 2026</div>
+<div class="subtle">35/35 map tests passed &middot; 22 fresh + 13 retained &middot; unchanged 44,000-step SAC model &middot; 6 December 2026</div>
 </header>
+<section id="latest-map-results">
+<h2>Latest eight-map validation: 35/35 passed</h2>
+<p>The combined suite contains <strong>22 fresh tests</strong> on four repaired maps and <strong>13 retained results</strong> on four unchanged maps. The five previously rejected start/end requests now reach their destinations. Five additional tests use the 16-vehicle traffic profile. All 22 fresh runs arrived with no recorded violations.</p>
+<p>Local turn geometry was repaired in <code>sumo_region.net.xml</code>, <code>sumo_dense_test.net.xml</code>, <code>sumo_large_grid.net.xml</code> and <code>sumo_complex_curves.net.xml</code>. Original endpoint coordinates, lane widths and speed limits were preserved. The same 44,000-step SAC checkpoint and runtime code were used.</p>
+<table><thead><tr><th>Map</th><th>Passed / runs</th><th>Evidence</th></tr></thead><tbody>
+<tr><td><a href="../sumo_small.net.xml">sumo_small.net.xml</a></td><td>3 / 3</td><td>Retained results</td></tr>
+<tr><td><a href="../sumo_signal.net.xml">sumo_signal.net.xml</a></td><td>3 / 3</td><td>Retained results</td></tr>
+<tr><td><a href="../sumo_complex_curves.net.xml">sumo_complex_curves.net.xml</a></td><td>5 / 5</td><td>Fresh tests</td></tr>
+<tr><td><a href="../sumo_complex_curves_wide_corner.net.xml">sumo_complex_curves_wide_corner.net.xml</a></td><td>4 / 4</td><td>Retained results</td></tr>
+<tr><td><a href="../sumo_region.net.xml">sumo_region.net.xml</a></td><td>7 / 7</td><td>Fresh tests</td></tr>
+<tr><td><a href="../sumo_dense_test.net.xml">sumo_dense_test.net.xml</a></td><td>5 / 5</td><td>Fresh tests</td></tr>
+<tr><td><a href="../sumo_large_complex.net.xml">sumo_large_complex.net.xml</a></td><td>3 / 3</td><td>Retained results</td></tr>
+<tr><td><a href="../sumo_large_grid.net.xml">sumo_large_grid.net.xml</a></td><td>5 / 5</td><td>Fresh tests</td></tr>
+</tbody></table>
+<p><a href="../results/sac_map_tests.json">sac_map_tests.json</a> records the fixtures, outcomes, endpoint checks, full-body turn audits, reversible map edits and artifact hashes. The three earlier suites below retain their original test records separately.</p>
+<pre>python evaluate_sac_extended.py --fixtures results/sac_map_tests.json --output results/sac_map_rerun.json</pre>
+</section>
+<section id="long-route-video">
+<h2>Recorded long-route test</h2>
+<video controls preload="metadata" style="display:block;max-width:100%;height:auto" aria-label="Recorded SAC long-route driving test">
+<source src="sac_long_route_test.mp4" type="video/mp4">
+<a href="sac_long_route_test.mp4">Open sac_long_route_test.mp4</a>
+</video>
+<p><a href="sac_long_route_test.mp4" download>Download sac_long_route_test.mp4</a>.</p>
+</section>
 <section id="large-map-results">
-<h2>Latest long-route validation: 30/30 passed</h2>
+<h2>Previous long-route suite: 30/30 passed</h2>
 <p>The unchanged 44,000-step SAC model was tested on two larger SUMO networks, with planned routes in the 3&ndash;4, 4&ndash;5 and 5&ndash;6 km groups. Each pass requires arrival, more than 3 km of measured physical travel and final route progress, and all 20 history flags clear. Planning rejections, runtime errors and incomplete episodes count as failures.</p>
 <table><thead><tr><th>Map</th><th>Span (km)</th><th>Junctions</th><th>Directed roads</th><th>Signals</th><th>Passed / runs</th></tr></thead><tbody>
 <tr><td>Urban grid</td><td>3.720 &times; 2.645</td><td>768</td><td>2960</td><td>110</td><td>15 / 15</td></tr>
@@ -68,10 +93,10 @@ closure event, sampling audit and test-runner fingerprint.</p>
 <p class="subtle">The command reruns the 16 mixed-traffic route cases. Approach and closure fixtures are recorded separately in the report.</p>
 </section>
 <section>
-<h2>Reference repair baseline: 37/37 clean arrivals</h2>
-<p>The same 44,000-step SAC checkpoint now completes both previously failed corners.
+<h2>Previous reference-repair suite: 37/37 clean arrivals</h2>
+<p>That reference repair made the same 44,000-step SAC checkpoint complete both previously failed corners.
 Curvature is measured over distance, nearby bend profiles blend smoothly, and reference normals remain continuous.
-The reward, road geometry, lane limits and 20 violation checks are unchanged.</p>
+That repair preserved the reward, road geometry, lane limits and 20 violation checks.</p>
 <table><thead><tr><th>Validation group</th><th>Before</th><th>After</th></tr></thead><tbody>
 <tr><td>Matched extended benchmark</td><td>28/30</td><td>30/30</td></tr>
 <tr><td>Earlier held-out routes</td><td>4/4</td><td>4/4</td></tr>
@@ -93,6 +118,7 @@ source changes, baseline comparisons and cleanup record.</p>
 
 <section aria-label="Actual simulation replay"><div id="driving-replay-1206">
   <h3>Earlier closure-driving recordings</h3>
+  <p>Both recordings are embedded in this page for offline playback.</p>
   <div class="viz-controls">
     <label class="form-label">Trip
       <select class="form-select" id="dr-trip">
@@ -305,6 +331,9 @@ click a start and destination, then press Enter to run the saved <code>models/sa
 It reports arrivals and violation history without adding the integrated physical-distance observer used for the published long-route measurements.
 The exact observer and runner source are archived in <a href="../results/sac_large_map_tests.json">sac_large_map_tests.json</a>.</p>
 <table><thead><tr><th>File</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><a href="../results/sac_map_tests.json">sac_map_tests.json</a></td><td>Latest eight-map report: 22 fresh tests and 13 retained results.</td></tr>
+<tr><td><a href="sac_long_route_test.mp4">sac_long_route_test.mp4</a></td><td>Recorded long-route driving video.</td></tr>
+<tr><td><a href="../sumo_small.net.xml">sumo_small.net.xml</a> / <a href="../sumo_signal.net.xml">sumo_signal.net.xml</a></td><td>Small road and signal-intersection regression networks.</td></tr>
 <tr><td><a href="../train_sac_dense_traffic.py">train_sac_dense_traffic.py</a></td><td>Main entry, random routes, dense traffic, closure handling and training.</td></tr>
 <tr><td><a href="../train_sac_city_traffic.py">train_sac_city_traffic.py</a></td><td>Vehicle population, queues, following and junction conflicts.</td></tr>
 <tr><td><a href="../train_sac_route.py">train_sac_route.py</a></td><td>SUMO route planning, route geometry and base reward.</td></tr>
@@ -313,15 +342,15 @@ The exact observer and runner source are archived in <a href="../results/sac_lar
 <tr><td><a href="../models/sac_dense_traffic.zip">models/sac_dense_traffic.zip</a></td><td>Validated current checkpoint, unchanged.</td></tr>
 <tr><td><a href="../evaluate_sac_extended.py">evaluate_sac_extended.py</a> / <a href="../evaluate_sac_complex.py">evaluate_sac_complex.py</a></td><td>Explicit-route evaluation, traffic profiles and failure evidence.</td></tr>
 <tr><td><a href="../sumo_large_complex.net.xml">sumo_large_complex.net.xml</a> / <a href="../sumo_large_grid.net.xml">sumo_large_grid.net.xml</a></td><td>Centered large maps used for the 3-6 km tests and interactive driving.</td></tr>
-<tr><td><a href="../sumo_complex_curves.net.xml">sumo_complex_curves.net.xml</a></td><td>Earlier complex-road regression network.</td></tr>
-<tr><td><a href="../results/sac_large_map_tests.json">sac_large_map_tests.json</a> / <a href="../results/sac_large_map_routes.png">sac_large_map_routes.png</a></td><td>Current 30-run long-route results, reproduction source and route overview.</td></tr>
+<tr><td><a href="../sumo_complex_curves.net.xml">sumo_complex_curves.net.xml</a> / <a href="../sumo_complex_curves_wide_corner.net.xml">sumo_complex_curves_wide_corner.net.xml</a></td><td>Curved-road regression networks, including the wide-corner variant.</td></tr>
+<tr><td><a href="../results/sac_large_map_tests.json">sac_large_map_tests.json</a> / <a href="../results/sac_large_map_routes.png">sac_large_map_routes.png</a></td><td>Earlier 30-run long-route results, reproduction source and route overview.</td></tr>
 <tr><td><a href="../results/sac_postfix_tests.json">sac_postfix_tests.json</a> / <a href="../results/sac_reference_fix.json">sac_reference_fix.json</a></td><td>26-run expanded validation and 37-run reference-repair evidence.</td></tr>
 <tr><td><a href="../sumo_region.net.xml">sumo_region.net.xml</a> / <a href="../sumo_dense_test.net.xml">sumo_dense_test.net.xml</a></td><td>Regional and dense evaluation road networks.</td></tr>
 
 
 
-<tr><td><a href="results/automatic_updates_dense12_replay.json">automatic_updates_dense12_replay.json</a> / <a href="results/updated_detour_auto01_replay.json">updated_detour_auto01_replay.json</a></td><td>Recorded roads, actors, routes, events and sampled states used by this replay.</td></tr>
+
 </tbody></table>
 </section>
-<footer>Latest validation: <a href="../results/sac_large_map_tests.json">sac_large_map_tests.json</a>. Previous expanded validation: <a href="../results/sac_postfix_tests.json">sac_postfix_tests.json</a>. Reference repair: <a href="../results/sac_reference_fix.json">sac_reference_fix.json</a>. No network connection is needed to view this page.</footer>
+<footer>Latest map validation: <a href="../results/sac_map_tests.json">sac_map_tests.json</a>. Earlier long-route suite: <a href="../results/sac_large_map_tests.json">sac_large_map_tests.json</a>. Expanded tests: <a href="../results/sac_postfix_tests.json">sac_postfix_tests.json</a>. Reference repair: <a href="../results/sac_reference_fix.json">sac_reference_fix.json</a>. The replay and video work offline.</footer>
 </main></body></html>
