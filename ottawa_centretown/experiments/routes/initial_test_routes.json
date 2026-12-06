@@ -1,0 +1,346 @@
+{
+  "purpose": "Environment integration checks only; not formal evaluation.",
+  "map_sha256": "c67326a0c75ccfbe9cc80792e2af2d4a2f42ff10d8d279e295d53de6dfe4032f",
+  "seed": 41001,
+  "scenario": {
+    "day_type": "non_holiday_weekday",
+    "local_time": "12:00"
+  },
+  "sampling_settings": {
+    "development_seed": 41001,
+    "formal_seed": 51001,
+    "routes_per_group": 50,
+    "length_groups_m": {
+      "short": [
+        300,
+        800
+      ],
+      "medium": [
+        800,
+        1500
+      ],
+      "long": [
+        1500,
+        3000
+      ]
+    },
+    "minimum_endpoint_edge_length_m": 30,
+    "boundary_margin_m": 30,
+    "require_main_connected_component": true,
+    "enforce_source_restrictions": true,
+    "allow_duplicate_routes": false
+  },
+  "length_definition": "SUMO edge-sequence length including shortest internal connectors (sumolib.route.getLength).",
+  "sampling_attempts": 92,
+  "route_count": 9,
+  "routes": [
+    {
+      "route_id": "dev_short_01",
+      "group": "short",
+      "start_edge": "76423292#10",
+      "end_edge": "881130907#1",
+      "edges": [
+        "76423292#10",
+        "395474007#4",
+        "490237089#6",
+        "490237089#10",
+        "881130907#1"
+      ],
+      "length_m": 777.95
+    },
+    {
+      "route_id": "dev_short_02",
+      "group": "short",
+      "start_edge": "611697832#0",
+      "end_edge": "538377171#0",
+      "edges": [
+        "611697832#0",
+        "611697832#1",
+        "465172687#1",
+        "611697829#0",
+        "611697828#1",
+        "465172682#0",
+        "310453107",
+        "538377171#0"
+      ],
+      "length_m": 313.2
+    },
+    {
+      "route_id": "dev_short_03",
+      "group": "short",
+      "start_edge": "-1581971586#12",
+      "end_edge": "314215562#0",
+      "edges": [
+        "-1581971586#12",
+        "-1581971586#9",
+        "-76424470#3",
+        "-539350283#0",
+        "-604111203#2",
+        "565118160#1",
+        "314215562#0"
+      ],
+      "length_m": 679.09
+    },
+    {
+      "route_id": "dev_medium_01",
+      "group": "medium",
+      "start_edge": "76419605#7",
+      "end_edge": "76420351#12",
+      "edges": [
+        "76419605#7",
+        "76419605#8",
+        "76422658#0",
+        "76419447#5",
+        "1288863730",
+        "1288863731#0",
+        "107653833#1",
+        "107653833#2",
+        "107653833#3",
+        "107653833#6",
+        "107653833#7",
+        "1288863732#0",
+        "1287582259#1",
+        "1287582259#4",
+        "1287582259#5",
+        "1287582259#6",
+        "1287582260#1",
+        "490237089#10",
+        "76420351#12"
+      ],
+      "length_m": 1483.04
+    },
+    {
+      "route_id": "dev_medium_02",
+      "group": "medium",
+      "start_edge": "-158612783#2",
+      "end_edge": "490237094#11",
+      "edges": [
+        "-158612783#2",
+        "-158612783#1",
+        "1287582259#1",
+        "76423999#5",
+        "76423999#11",
+        "726511588#4",
+        "490237094#1",
+        "490237094#3",
+        "490237094#4",
+        "490237094#8",
+        "490237094#9",
+        "490237094#11"
+      ],
+      "length_m": 1083.47
+    },
+    {
+      "route_id": "dev_medium_03",
+      "group": "medium",
+      "start_edge": "726511585#0",
+      "end_edge": "76420027#8",
+      "edges": [
+        "726511585#0",
+        "76444578",
+        "-76445552#3",
+        "-729138263",
+        "-76444274#2",
+        "76444588#0",
+        "108234123#0",
+        "76420027#1",
+        "76420027#8"
+      ],
+      "length_m": 1169.64
+    },
+    {
+      "route_id": "dev_long_01",
+      "group": "long",
+      "start_edge": "-572126749#1",
+      "end_edge": "131908187#0",
+      "edges": [
+        "-572126749#1",
+        "-1541069344#2",
+        "-1541069343#1",
+        "-490237095#1",
+        "-1541071220#1",
+        "-76445424#1",
+        "76444306",
+        "-76444321#5",
+        "-76444321#3",
+        "-76444321#2",
+        "76445826#0",
+        "76444736#0",
+        "76444736#3",
+        "275827961#0",
+        "667314123#0",
+        "76444314#0",
+        "667314137#0",
+        "667314133",
+        "222838924#1",
+        "986514843#1",
+        "76420450#0",
+        "76443921#0",
+        "108234123#0",
+        "76424229#1",
+        "435133942#0",
+        "76419495#1",
+        "76419495#3",
+        "76419495#4",
+        "76419495#7",
+        "76419495#8",
+        "76419495#11",
+        "76419495#16",
+        "726518642#1",
+        "726518642#2",
+        "76422107#8",
+        "726511588#1",
+        "131908187#0"
+      ],
+      "length_m": 2643.31
+    },
+    {
+      "route_id": "dev_long_02",
+      "group": "long",
+      "start_edge": "730778102#1",
+      "end_edge": "76422477#0",
+      "edges": [
+        "730778102#1",
+        "730778102#2",
+        "1028499062#0",
+        "1028499062#1",
+        "465591286#1",
+        "611673981",
+        "-435110307#1",
+        "-358713667#2",
+        "-435112128#2",
+        "-465591288#1",
+        "-395474007#4",
+        "-395474007#3",
+        "-395474007#0",
+        "-465591290#1",
+        "-465591291#1",
+        "-1288874128#1",
+        "-1518697060#2",
+        "-1518697060#1",
+        "-1518697060#0",
+        "-76419228",
+        "-1288874129",
+        "-514761305#1",
+        "-254270264#2",
+        "-254270265#2",
+        "-76420068#5",
+        "-76420068#4",
+        "-76420068#3",
+        "-1453788595#1",
+        "-300674354#0",
+        "-76421071#7",
+        "-76421071#4",
+        "-76421071#3",
+        "-76421071#0",
+        "76421077#0",
+        "-76422204",
+        "-76420281#2",
+        "-76422642#4",
+        "-76422691#0",
+        "-76421460#1",
+        "-76420546#9",
+        "76422477#0"
+      ],
+      "length_m": 2801.19
+    },
+    {
+      "route_id": "dev_long_03",
+      "group": "long",
+      "start_edge": "-535248539#4",
+      "end_edge": "434712066#0",
+      "edges": [
+        "-535248539#4",
+        "-535248539#0",
+        "-535248540#1",
+        "-535248538#0",
+        "-535248537#3",
+        "-535248537#2",
+        "-158611953#1",
+        "-1266744350#0",
+        "-314215562#6",
+        "1581971586#1",
+        "76423510#3",
+        "684603706#3",
+        "684603706#6",
+        "76423469#1",
+        "686160208",
+        "611669610#0",
+        "440716927",
+        "76424285#0",
+        "434712067#0",
+        "434712066#0"
+      ],
+      "length_m": 1678.97
+    }
+  ],
+  "map_revision": {
+    "previous_sha256": "64dca75707a425fd7be1f07769a842239b82138ede2b0b1de76854ef06b5d901",
+    "reason": "Verified junction geometry correction; all nine road sequences preserved, no resampling.",
+    "length_changes": [
+      {
+        "route_id": "dev_short_01",
+        "old_length_m": 777.95,
+        "new_length_m": 777.95,
+        "old_length_same_definition_m": 777.95,
+        "geometry_length_delta_m": 0.0
+      },
+      {
+        "route_id": "dev_short_02",
+        "old_length_m": 313.2,
+        "new_length_m": 313.2,
+        "old_length_same_definition_m": 313.2,
+        "geometry_length_delta_m": 0.0
+      },
+      {
+        "route_id": "dev_short_03",
+        "old_length_m": 681.85,
+        "new_length_m": 679.09,
+        "old_length_same_definition_m": 679.09,
+        "geometry_length_delta_m": 0.0
+      },
+      {
+        "route_id": "dev_medium_01",
+        "old_length_m": 1485.75,
+        "new_length_m": 1483.04,
+        "old_length_same_definition_m": 1483.04,
+        "geometry_length_delta_m": 0.0
+      },
+      {
+        "route_id": "dev_medium_02",
+        "old_length_m": 1083.47,
+        "new_length_m": 1083.47,
+        "old_length_same_definition_m": 1083.47,
+        "geometry_length_delta_m": 0.0
+      },
+      {
+        "route_id": "dev_medium_03",
+        "old_length_m": 1169.64,
+        "new_length_m": 1169.64,
+        "old_length_same_definition_m": 1169.64,
+        "geometry_length_delta_m": 0.0
+      },
+      {
+        "route_id": "dev_long_01",
+        "old_length_m": 2644.58,
+        "new_length_m": 2643.31,
+        "old_length_same_definition_m": 2643.31,
+        "geometry_length_delta_m": 0.0
+      },
+      {
+        "route_id": "dev_long_02",
+        "old_length_m": 2803.19,
+        "new_length_m": 2801.19,
+        "old_length_same_definition_m": 2803.19,
+        "geometry_length_delta_m": -2.0
+      },
+      {
+        "route_id": "dev_long_03",
+        "old_length_m": 1679.45,
+        "new_length_m": 1678.97,
+        "old_length_same_definition_m": 1679.45,
+        "geometry_length_delta_m": -0.48
+      }
+    ]
+  }
+}

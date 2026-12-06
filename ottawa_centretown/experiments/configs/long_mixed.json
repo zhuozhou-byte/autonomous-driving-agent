@@ -1,0 +1,9 @@
+{
+  "scenario_name": "long_mixed",
+  "description": "Evaluate long test routes with moderate mixed traffic.",
+  "routes_file": "routes/test_routes.json",
+  "route_group": "long",
+  "traffic": "mixed",
+  "density": "moderate",
+  "seed_base": 61001
+}

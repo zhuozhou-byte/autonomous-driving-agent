@@ -1,0 +1,9 @@
+{
+  "scenario_name": "medium_none",
+  "description": "Evaluate medium test routes without background traffic.",
+  "routes_file": "routes/test_routes.json",
+  "route_group": "medium",
+  "traffic": "none",
+  "density": "moderate",
+  "seed_base": 61001
+}

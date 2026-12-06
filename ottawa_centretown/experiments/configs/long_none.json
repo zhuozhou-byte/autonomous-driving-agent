@@ -1,0 +1,9 @@
+{
+  "scenario_name": "long_none",
+  "description": "Evaluate long test routes without background traffic.",
+  "routes_file": "routes/test_routes.json",
+  "route_group": "long",
+  "traffic": "none",
+  "density": "moderate",
+  "seed_base": 61001
+}
