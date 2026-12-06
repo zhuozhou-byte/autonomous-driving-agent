@@ -1,0 +1,116 @@
+{
+  "experiment_name": "ottawa_centretown_experiments",
+  "map_sha256": "c67326a0c75ccfbe9cc80792e2af2d4a2f42ff10d8d279e295d53de6dfe4032f",
+  "environment_version": "ottawa_bounded_reference_v1",
+  "adapter_sha256": "88c483aeee2d4d91addf8348dc7bec64184a21ec201e437e164e6afa200e5cc4",
+  "sampler_sha256": "a14a362ebd22a35e6b7c98d06a97a734035ae9eb46a65a6e03ffd52bc70a218f",
+  "development_routes_sha256": "0575d6572f79a66673760ab5354fb0480e9eac168902f8b29e1fe9d47b682f4e",
+  "seed": 51001,
+  "scenario": {
+    "day_type": "non_holiday_weekday",
+    "local_time": "12:00"
+  },
+  "sampling_settings": {
+    "development_seed": 41001,
+    "formal_seed": 51001,
+    "routes_per_group": 50,
+    "length_groups_m": {
+      "short": [
+        300,
+        800
+      ],
+      "medium": [
+        800,
+        1500
+      ],
+      "long": [
+        1500,
+        3000
+      ]
+    },
+    "minimum_endpoint_edge_length_m": 30,
+    "boundary_margin_m": 30,
+    "require_main_connected_component": true,
+    "enforce_source_restrictions": true,
+    "allow_duplicate_routes": false,
+    "exclude_development_routes": true,
+    "require_feasible_lane_path": true,
+    "length_basis": "driving_path",
+    "maximum_attempts": 50000
+  },
+  "complete": true,
+  "attempts": 760,
+  "accepted_count": 150,
+  "accepted_by_group": {
+    "short": 50,
+    "medium": 50,
+    "long": 50
+  },
+  "rejected_count": 610,
+  "rejected_by_reason": {
+    "group_already_full": 407,
+    "ineligible_endpoint_lane": 1,
+    "lane_path_or_geometry": 127,
+    "outside_length_groups": 75
+  },
+  "rejection_examples": {
+    "outside_length_groups": [
+      {
+        "start_edge": "-435446417#2",
+        "end_edge": "76422404#4",
+        "detail": ""
+      },
+      {
+        "start_edge": "-76423507#13",
+        "end_edge": "76421711#10",
+        "detail": ""
+      },
+      {
+        "start_edge": "76422673#2",
+        "end_edge": "-1541069344#2",
+        "detail": ""
+      }
+    ],
+    "lane_path_or_geometry": [
+      {
+        "start_edge": "-1274224537#0",
+        "end_edge": "-76421460#1",
+        "detail": "No feasible lane transition: 508851486 -> 76445623#0"
+      },
+      {
+        "start_edge": "434712066#0",
+        "end_edge": "76423356#0",
+        "detail": "Path contains a lane narrower than the 1.852 m ego vehicle."
+      },
+      {
+        "start_edge": "-314215562#3",
+        "end_edge": "-76424285#3",
+        "detail": "Path contains a lane narrower than the 1.852 m ego vehicle."
+      }
+    ],
+    "group_already_full": [
+      {
+        "start_edge": "395473995#2",
+        "end_edge": "457858185#2",
+        "detail": "long"
+      },
+      {
+        "start_edge": "881130907#1",
+        "end_edge": "545155169",
+        "detail": "long"
+      },
+      {
+        "start_edge": "604111214#0",
+        "end_edge": "-76421460#1",
+        "detail": "long"
+      }
+    ],
+    "ineligible_endpoint_lane": [
+      {
+        "start_edge": "-604111203#2",
+        "end_edge": "604111211#1",
+        "detail": ""
+      }
+    ]
+  }
+}

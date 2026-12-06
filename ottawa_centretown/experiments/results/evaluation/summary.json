@@ -1,0 +1,143 @@
+{
+  "success_rate_definition": "Ego successes / completed episodes; pending runs are not failures. Background issues are reported separately.",
+  "scenarios": [
+    {
+      "scenario": "short_none",
+      "teacher": {
+        "expected": 50,
+        "completed": 50,
+        "successes": 40,
+        "failures": 10,
+        "pending": 0,
+        "unfinished": 0,
+        "background_review": 0,
+        "success_rate": 0.8
+      },
+      "sac": {
+        "expected": 50,
+        "completed": 50,
+        "successes": 42,
+        "failures": 8,
+        "pending": 0,
+        "unfinished": 0,
+        "background_review": 0,
+        "success_rate": 0.84
+      }
+    },
+    {
+      "scenario": "short_mixed",
+      "teacher": {
+        "expected": 50,
+        "completed": 50,
+        "successes": 37,
+        "failures": 13,
+        "pending": 0,
+        "unfinished": 0,
+        "background_review": 8,
+        "success_rate": 0.74
+      },
+      "sac": {
+        "expected": 50,
+        "completed": 50,
+        "successes": 41,
+        "failures": 9,
+        "pending": 0,
+        "unfinished": 0,
+        "background_review": 8,
+        "success_rate": 0.82
+      }
+    },
+    {
+      "scenario": "medium_none",
+      "teacher": {
+        "expected": 50,
+        "completed": 50,
+        "successes": 39,
+        "failures": 11,
+        "pending": 0,
+        "unfinished": 0,
+        "background_review": 0,
+        "success_rate": 0.78
+      },
+      "sac": {
+        "expected": 50,
+        "completed": 50,
+        "successes": 37,
+        "failures": 13,
+        "pending": 0,
+        "unfinished": 0,
+        "background_review": 0,
+        "success_rate": 0.74
+      }
+    },
+    {
+      "scenario": "medium_mixed",
+      "teacher": {
+        "expected": 50,
+        "completed": 50,
+        "successes": 39,
+        "failures": 11,
+        "pending": 0,
+        "unfinished": 0,
+        "background_review": 10,
+        "success_rate": 0.78
+      },
+      "sac": {
+        "expected": 50,
+        "completed": 50,
+        "successes": 39,
+        "failures": 11,
+        "pending": 0,
+        "unfinished": 0,
+        "background_review": 10,
+        "success_rate": 0.78
+      }
+    },
+    {
+      "scenario": "long_none",
+      "teacher": {
+        "expected": 50,
+        "completed": 50,
+        "successes": 31,
+        "failures": 19,
+        "pending": 0,
+        "unfinished": 0,
+        "background_review": 0,
+        "success_rate": 0.62
+      },
+      "sac": {
+        "expected": 50,
+        "completed": 50,
+        "successes": 26,
+        "failures": 24,
+        "pending": 0,
+        "unfinished": 0,
+        "background_review": 0,
+        "success_rate": 0.52
+      }
+    },
+    {
+      "scenario": "long_mixed",
+      "teacher": {
+        "expected": 50,
+        "completed": 50,
+        "successes": 30,
+        "failures": 20,
+        "pending": 0,
+        "unfinished": 0,
+        "background_review": 22,
+        "success_rate": 0.6
+      },
+      "sac": {
+        "expected": 50,
+        "completed": 50,
+        "successes": 25,
+        "failures": 25,
+        "pending": 0,
+        "unfinished": 0,
+        "background_review": 21,
+        "success_rate": 0.5
+      }
+    }
+  ]
+}
