@@ -43,6 +43,15 @@ NOISE_HOLD_STEPS = 5
 CHANGE_RUN_M = 27.0
 CHANGE_MARGIN_M = 4.0
 CHANGE_SAMPLE_M = 1.5
+TURN_PENALTY_M = 10.0
+TURN_VEHICLE_LENGTH_M = junction.DefaultVehicle.DEFAULT_LENGTH
+TURN_VEHICLE_WIDTH_M = junction.DefaultVehicle.DEFAULT_WIDTH
+TURN_FRONT_AXLE_M = junction.DefaultVehicle.FRONT_WHEELBASE
+TURN_REAR_AXLE_M = junction.DefaultVehicle.REAR_WHEELBASE
+TURN_MAX_STEERING_DEG = 40.0
+TURN_RADIUS_FACTOR = 1.10
+TURN_CLEARANCE_M = 0.10
+TURN_ENVELOPE_MIN_ANGLE_DEG = 90.0
 
 
 DRIVE_DT_S = 0.2
@@ -56,8 +65,10 @@ FINISH_SPEED_MPS = 0.12
 FINISH_DWELL_S = 0.6
 GOAL_APPROACH_GAIN = 0.7
 TIGHT_BEND_CURVATURE = 0.27
-NARROW_LANE_M = 3.3
+NARROW_LANE_M = 3.6
 NARROW_BEND_CURVATURE = 0.12
+BEND_SAMPLE_M = 0.5
+BEND_CURVATURE_WINDOW_M = 2.0
 BEND_PREVIEW_STATIONS_M = (-16., -7., -2., 1., 4., 8., 16.)
 BEND_OUTWARD_OFFSETS_M = (0., 0.14, 0.73, 1.00, -0.25, -0.15, 0.)
 NARROW_BEND_OFFSETS_M = (0., 0.27, 0.50, 0.58, 0.38, -0.03, 0.)
@@ -76,6 +87,13 @@ class RoutePlan:
     length_m: float
     signals: tuple
     lane_changes: tuple = ()
+    junctions: tuple = ()
+    lane_spans: tuple = ()
+    lane_edge_ids: tuple = ()
+
+
+class RouteUnavailableError(ValueError):
+    """No admissible route connects the requested directed endpoints."""
 
 
 def read_network(path):
@@ -122,7 +140,7 @@ def snap_point(net, x, y):
     return lane_id, float(offset), tuple(snapped)
 
 
-def _turn_paths(net, connection):
+def _legal_turn_paths(net, connection):
     """Resolve split junction lanes while retaining the turning movement's destination."""
     destination = connection.getToLane()
     pending = [(connection, ())]
@@ -144,6 +162,53 @@ def _turn_paths(net, connection):
                     pending.append((continuation, path + ((link, via),)))
 
 
+def _turn_fits_vehicle(connection, path, limits):
+    """Apply a conservative circular swept-envelope rule to substantial turns."""
+    length, width, front, rear, steering, radius_factor, margin, min_angle = limits
+    lane_widths = [connection.getFromLane().getWidth()] + [lane.getWidth() for _, lane in path]
+    if not all(isfinite(value) and value > 0 for value in lane_widths):
+        raise ValueError("Road lane widths must be finite and positive.")
+    available_width = min(lane_widths)
+    if available_width < width + 2 * margin:
+        return False
+    incoming = np.asarray(connection.getFromLane().getShape())
+    outgoing = np.asarray(path[-1][1].getShape())
+    incoming_vectors, outgoing_vectors = np.diff(incoming, axis=0), np.diff(outgoing, axis=0)
+    incoming_vectors = incoming_vectors[np.linalg.norm(incoming_vectors, axis=1) > 1e-6]
+    outgoing_vectors = outgoing_vectors[np.linalg.norm(outgoing_vectors, axis=1) > 1e-6]
+    if not len(incoming_vectors) or not len(outgoing_vectors):
+        return False
+    u, v = incoming_vectors[-1], outgoing_vectors[0]
+    angle = abs(math.atan2(u[0] * v[1] - u[1] * v[0], np.dot(u, v)))
+    if angle < math.radians(min_angle) - 1e-9:
+        return True
+    points = np.asarray([incoming[-1]] + [point for _, lane in path[:-1] for point in lane.getShape()] +
+                        [outgoing[0]])
+    radius = float(np.linalg.norm(np.diff(points, axis=0), axis=1).sum()) / angle
+    minimum_radius = (front + rear) / math.tan(math.radians(steering)) * radius_factor
+    lower = max(minimum_radius, radius - available_width / 2 + width / 2 + margin)
+    outer_squared = (radius + available_width / 2 - margin) ** 2 - (rear + length / 2) ** 2
+    return outer_squared >= 0 and math.sqrt(outer_squared) - width / 2 >= lower
+
+
+def _turn_paths(net, connection):
+    limits = (TURN_VEHICLE_LENGTH_M, TURN_VEHICLE_WIDTH_M, TURN_FRONT_AXLE_M, TURN_REAR_AXLE_M,
+              TURN_MAX_STEERING_DEG, TURN_RADIUS_FACTOR, TURN_CLEARANCE_M, TURN_ENVELOPE_MIN_ANGLE_DEG)
+    cached = getattr(net, "_vehicle_turn_paths", None)
+    if cached is None or cached[0] != limits:
+        length, width, front, rear, steering, factor, margin, angle = limits
+        if (not all(isfinite(value) for value in limits) or min(length, width, front) <= 0 or rear < 0 or
+                not 0 < steering < 90 or factor < 1 or margin < 0 or not 0 < angle < 180):
+            raise ValueError("Vehicle turning limits need positive dimensions, valid angles and nonnegative clearance.")
+        cached = limits, {}
+        net._vehicle_turn_paths = cached
+    paths = cached[1]
+    if connection not in paths:
+        paths[connection] = tuple(path for path in _legal_turn_paths(net, connection)
+                                  if _turn_fits_vehicle(connection, path, limits))
+    yield from paths[connection]
+
+
 def _slice_shape(shape, low, high):
     arc = 0.0
     clipped = [geomhelper.positionAtShapeOffset(shape, low)]
@@ -157,15 +222,25 @@ def _slice_shape(shape, low, high):
 
 def _assemble_pieces(pieces):
     points, speeds, widths, signals = [], [], [], []
-    lane_ids, edge_ids, changes = [], [], []
+    lane_ids, edge_ids, changes, junctions = [], [], [], []
+    lane_spans, lane_edge_ids = [], []
+    pending_junction = None
     station = 0.0
     for lane, shape, crossing, change_from in pieces:
+        edge = lane.getEdge()
         if not lane_ids or lane_ids[-1] != lane.getID():
             lane_ids.append(lane.getID())
-        edge = lane.getEdge()
+            lane_edge_ids.append(None if edge.getFunction() else edge.getID())
+        if pending_junction is not None and not edge.getFunction():
+            entry, node = pending_junction
+            exit_station = station + dist(points[-1], shape[0])
+            if exit_station > entry + 1e-6:
+                junctions.append((entry, exit_station, node))
+            pending_junction = None
         if not edge.getFunction() and (not edge_ids or edge_ids[-1] != edge.getID()):
             edge_ids.append(edge.getID())
         start = station
+        span_start = station + (dist(points[-1], shape[0]) if points else 0.0)
         speed = min(lane.getSpeed(), change_from.getSpeed()) if change_from else lane.getSpeed()
         width = min(lane.getWidth(), change_from.getWidth()) if change_from else lane.getWidth()
         for point in shape:
@@ -179,12 +254,75 @@ def _assemble_pieces(pieces):
             points.append(point)
         if crossing and crossing.getTLSID():
             signals.append((station, crossing.getTLSID(), crossing.getTLLinkIndex()))
+        if crossing is not None and not edge.getFunction():
+            pending_junction = station, edge.getToNode().getID()
         if change_from:
             changes.append((start, station, change_from.getID(), lane.getID()))
+        elif not edge.getFunction() and station > span_start + 1e-6:
+            offset, _ = geomhelper.polygonOffsetAndDistanceToPoint(shape[0], lane.getShape())
+            lane_spans.append((span_start, station, lane.getID(), float(offset)))
     if len(points) < 2:
         raise ValueError("The selected start and destination are the same point.")
     return RoutePlan(tuple(lane_ids), tuple(edge_ids), np.asarray(points), np.asarray(speeds),
-                     np.asarray(widths), station, tuple(signals), tuple(changes))
+                     np.asarray(widths), station, tuple(signals), tuple(changes), tuple(junctions),
+                     tuple(lane_spans), tuple(lane_edge_ids))
+
+
+def splice_route(original, tail, join_station):
+    """Keep the travelled prefix and replace the route from an ordinary external lane."""
+    if not isfinite(join_station) or not 0 <= join_station <= original.length_m:
+        raise ValueError("The route join must lie within the original route.")
+    matches = [(i, span) for i, span in enumerate(original.lane_spans)
+               if span[0] - 1e-6 <= join_station <= span[1] + 1e-6 and span[2] == tail.lane_ids[0]]
+    if not matches:
+        raise ValueError("Join the new route on the same ordinary external lane.")
+    span_index, _ = matches[-1]
+    stations = np.r_[0., np.linalg.norm(np.diff(original.points, axis=0), axis=1).cumsum()]
+    segment = min(int(stations.searchsorted(join_station, side="right")) - 1, len(stations) - 2)
+    fraction = (join_station - stations[segment]) / (stations[segment + 1] - stations[segment])
+    point = original.points[segment] + fraction * (original.points[segment + 1] - original.points[segment])
+    if dist(point, tail.points[0]) > 1e-5:
+        raise ValueError("The new route must start at the original route join point.")
+    prefix = list(original.points[:segment + 1])
+    if dist(prefix[-1], point) > 1e-6:
+        prefix.append(point)
+    segment_count = len(prefix) - 1
+    points = np.vstack((prefix, tail.points[1:]))
+    speeds = np.r_[original.segment_speeds[:segment_count], tail.segment_speeds]
+    widths = np.r_[original.segment_widths[:segment_count], tail.segment_widths]
+    lane_index, previous = -1, None
+    for span in original.lane_spans[:span_index + 1]:
+        if previous is None or span[2] != previous[2] or abs(span[0] - previous[1]) > 1e-6:
+            lane_index = original.lane_ids.index(span[2], lane_index + 1)
+        previous = span
+    if len(original.lane_edge_ids) != len(original.lane_ids) or len(tail.lane_edge_ids) != len(tail.lane_ids):
+        raise ValueError("Route splicing requires lane-to-edge metadata.")
+    lanes = original.lane_ids[:lane_index] + tail.lane_ids
+    lane_edges = original.lane_edge_ids[:lane_index] + tail.lane_edge_ids
+    edges = []
+    for edge in lane_edges:
+        if edge is not None and (not edges or edges[-1] != edge):
+            edges.append(edge)
+    signals = tuple(signal for signal in original.signals if signal[0] < join_station - 1e-6)
+    signals += tuple((s + join_station, tls, link) for s, tls, link in tail.signals)
+
+    def joined_spans(before, after):
+        return (tuple(span for span in before if span[1] <= join_station + 1e-6) +
+                tuple((span[0] + join_station, span[1] + join_station, *span[2:]) for span in after))
+
+    lane_spans = [(a, min(b, join_station), lane, offset) for a, b, lane, offset in original.lane_spans
+                  if a < join_station - 1e-6]
+    for a, b, lane, offset in tail.lane_spans:
+        a, b = a + join_station, b + join_station
+        if (lane_spans and lane_spans[-1][2] == lane and abs(lane_spans[-1][1] - a) < 1e-6 and
+                abs(lane_spans[-1][3] + lane_spans[-1][1] - lane_spans[-1][0] - offset) < 1e-5):
+            start, _, _, initial_offset = lane_spans.pop()
+            lane_spans.append((start, b, lane, initial_offset))
+        else:
+            lane_spans.append((a, b, lane, offset))
+    return RoutePlan(lanes, tuple(edges), points, speeds, widths, join_station + tail.length_m, signals,
+                     joined_spans(original.lane_changes, tail.lane_changes),
+                     joined_spans(original.junctions, tail.junctions), tuple(lane_spans), lane_edges)
 
 
 def _make_route(start_lane, turns, start_offset, end_offset):
@@ -249,7 +387,7 @@ def _edge_maneuver(entry, exit_lane, low, high, length, permissions):
     return pieces
 
 
-def _route_with_changes(net, origins, targets, length):
+def _route_with_changes(net, origins, targets, length, turn_penalty_m, blocked_edges=()):
     permissions = _change_restrictions(net)
     queue, previous, distances = [], {}, {}
     ticket = count()
@@ -278,11 +416,13 @@ def _route_with_changes(net, origins, targets, length):
                 continue
             road_cost = sum(geomhelper.polyLength(shape) for _, shape, _, _ in pieces)
             for connection in exit_lane.getOutgoing():
+                if connection.getToLane().getEdge().getID() in blocked_edges:
+                    continue
                 for turn in _turn_paths(net, connection):
                     target = (turn[-1][1], True)
                     tail = exit_lane.getShape()[-1]
                     combined = pieces[:-1] + [(exit_lane, pieces[-1][1], connection, None)]
-                    next_cost = cost + road_cost
+                    next_cost = cost + road_cost + _turn_cost(connection, turn_penalty_m)
                     for i, (_, lane) in enumerate(turn):
                         next_cost += dist(tail, lane.getShape()[0])
                         if i + 1 < len(turn):
@@ -302,10 +442,29 @@ def _route_with_changes(net, origins, targets, length):
         return _assemble_pieces(piece for section in reversed(sections) for piece in section)
 
 
-def plan_route(net, start, end, *, start_offset=None, end_offset=None):
-    """Shortest passenger path along lane connections, including internal junction geometry."""
-    starts = _endpoint_lanes(net, start)
-    ends = _endpoint_lanes(net, end)
+def _turn_cost(connection, penalty):
+    return 0.0 if connection.getDirection() == "s" else penalty
+
+
+def validate_blocked_edges(net, blocked_edges):
+    blocked = frozenset((blocked_edges,) if isinstance(blocked_edges, str) else blocked_edges)
+    for name in blocked:
+        if (not isinstance(name, str) or not net.hasEdge(name) or net.getEdge(name).getFunction() or
+                not any(lane.allows("passenger") for lane in net.getEdge(name).getLanes())):
+            raise ValueError(f"{name!r} is not an external passenger edge that can be closed.")
+    return blocked
+
+
+def plan_route(net, start, end, *, start_offset=None, end_offset=None, turn_penalty_m=TURN_PENALTY_M,
+               blocked_edges=()):
+    """Minimize distance plus turn cost along legal passenger lane connections."""
+    if not isfinite(turn_penalty_m) or turn_penalty_m < 0:
+        raise ValueError("Turn penalty must be finite, nonnegative metres.")
+    blocked_edges = validate_blocked_edges(net, blocked_edges)
+    starts = [lane for lane in _endpoint_lanes(net, start) if lane.getEdge().getID() not in blocked_edges]
+    ends = [lane for lane in _endpoint_lanes(net, end) if lane.getEdge().getID() not in blocked_edges]
+    if not starts or not ends:
+        raise ValueError("The start or destination is on a closed edge.")
     lengths = {}
 
     def length(lane):
@@ -343,9 +502,11 @@ def plan_route(net, start, end, *, start_offset=None, end_offset=None):
             if finish_cost < best:
                 best, winner = finish_cost, key
         for connection in lane.getOutgoing():
+            if connection.getToLane().getEdge().getID() in blocked_edges:
+                continue
             for turn in _turn_paths(net, connection):
                 target = (turn[-1][1], True)
-                next_cost = cost + length(lane)
+                next_cost = cost + length(lane) + _turn_cost(connection, turn_penalty_m)
                 tail = lane.getShape()[-1]
                 for _, entered in turn:
                     next_cost += dist(tail, entered.getShape()[0])
@@ -358,10 +519,11 @@ def plan_route(net, start, end, *, start_offset=None, end_offset=None):
                     heappush(queue, (next_cost, next(ticket), target))
     if winner is None:
         if hasattr(net, "route_map_path") and any(len(e.getLanes()) > 1 for e in net.getEdges(withInternal=False)):
-            plan = _route_with_changes(net, origins, targets, length)
+            plan = _route_with_changes(net, origins, targets, length, turn_penalty_m, blocked_edges)
             if plan is not None:
                 return plan
-        raise ValueError(f"No passenger route connects {start!r} to {end!r} by legal lane connections.")
+        raise RouteUnavailableError(f"No route connects {start!r} to {end!r} using legal passenger lane "
+                                    "connections that satisfy the vehicle turning-clearance rule.")
     key = winner
     sections = []
     while key in previous:
@@ -411,32 +573,48 @@ class RouteEnv(junction.BaseEnv):
         if not self.routes:
             raise ValueError("Supply at least one reachable route.")
 
+    def set_route_geometry(self, plan):
+        self.plan = plan
+        self.points = np.asarray(self.plan.points, dtype=float)
+        vectors = np.diff(self.points, axis=0)
+        self.lengths = np.linalg.norm(vectors, axis=1)
+        self.directions = vectors / self.lengths[:, None]
+        self.stations = np.r_[0., self.lengths.cumsum()]
+        sample_stations = np.linspace(0., self.stations[-1], int(np.ceil(self.stations[-1] / BEND_SAMPLE_M)) + 1)
+        sample_points = np.column_stack([np.interp(sample_stations, self.stations, self.points[:, axis]) for axis in (0, 1)])
+        sample_vectors = np.diff(sample_points, axis=0)
+        angles = np.unwrap(np.arctan2(sample_vectors[:, 1], sample_vectors[:, 0]))
+        angle_stations = (sample_stations[:-1] + sample_stations[1:]) / 2
+        bend_stations = sample_stations[1:-1]
+        half_window = BEND_CURVATURE_WINDOW_M / 2
+        curvature = (np.interp(bend_stations + half_window, angle_stations, angles) -
+                     np.interp(bend_stations - half_window, angle_stations, angles)) / BEND_CURVATURE_WINDOW_M
+        segments = np.clip(self.stations.searchsorted(bend_stations, side="right") - 1, 0, len(self.lengths) - 1)
+        narrow = self.plan.segment_widths[segments] < NARROW_LANE_M
+        sharp = np.flatnonzero(np.abs(curvature) > np.where(narrow, NARROW_BEND_CURVATURE, TIGHT_BEND_CURVATURE))
+        separated = ((np.diff(bend_stations[sharp]) > 7.) |
+                     (np.diff(np.sign(curvature[sharp])) != 0))
+        bends = [group for group in np.split(sharp, np.flatnonzero(separated) + 1) if len(group)]
+        self.bend_stations = np.array([bend_stations[group].mean() for group in bends])
+        self.bend_signs = np.array([np.sign(curvature[group[0]]) for group in bends])
+        self.bend_offsets = [NARROW_BEND_OFFSETS_M if narrow[group].all() and
+                             np.max(abs(curvature[group])) <= TIGHT_BEND_CURVATURE else BEND_OUTWARD_OFFSETS_M
+                             for group in bends]
+        before = np.column_stack([np.interp(self.stations - half_window, self.stations, self.points[:, axis]) for axis in (0, 1)])
+        after = np.column_stack([np.interp(self.stations + half_window, self.stations, self.points[:, axis]) for axis in (0, 1)])
+        tangents = after - before
+        self.reference_angles = np.unwrap(np.arctan2(tangents[:, 1], tangents[:, 0]))
+        self.length = float(self.stations[-1])
+        self.finish_radius = min(FINISH_M, self.length * 0.15)
+        self.signals = self.plan.signals
+
     def reset(self, seed=None, options=None):
         if not self.routes:
             raise ValueError("Call set_route or set_routes before reset.")
         seed = int(self.seed_rng.integers(1, 2**30)) if seed is None else int(seed)
         rng = np.random.default_rng(seed)
         self.plan = self.routes[int(rng.integers(len(self.routes)))]
-        self.points = np.asarray(self.plan.points, dtype=float)
-        vectors = np.diff(self.points, axis=0)
-        self.lengths = np.linalg.norm(vectors, axis=1)
-        self.directions = vectors / self.lengths[:, None]
-        self.stations = np.r_[0., self.lengths.cumsum()]
-        angles = np.unwrap(np.arctan2(self.directions[:, 1], self.directions[:, 0]))
-        curvature = np.diff(angles) / (0.5 * (self.lengths[:-1] + self.lengths[1:]))
-        narrow = np.minimum(self.plan.segment_widths[:-1], self.plan.segment_widths[1:]) < NARROW_LANE_M
-        sharp = np.flatnonzero(np.abs(curvature) > np.where(narrow, NARROW_BEND_CURVATURE, TIGHT_BEND_CURVATURE))
-        separated = ((np.diff(self.stations[sharp + 1]) > 7.) |
-                     (np.diff(np.sign(curvature[sharp])) != 0))
-        bends = [group for group in np.split(sharp, np.flatnonzero(separated) + 1) if len(group)]
-        self.bend_stations = np.array([self.stations[group + 1].mean() for group in bends])
-        self.bend_signs = np.array([np.sign(curvature[group[0]]) for group in bends])
-        self.bend_offsets = [NARROW_BEND_OFFSETS_M if narrow[group].all() and
-                             np.max(abs(curvature[group])) <= TIGHT_BEND_CURVATURE else BEND_OUTWARD_OFFSETS_M
-                             for group in bends]
-        self.length = float(self.stations[-1])
-        self.finish_radius = min(FINISH_M, self.length * 0.15)
-        self.signals = self.plan.signals
+        self.set_route_geometry(self.plan)
         self.signal_index = self.signals_crossed = self.red_wait_steps = 0
         self.had_overspeed = False
         self.station = 0.0
@@ -484,10 +662,17 @@ class RouteEnv(junction.BaseEnv):
         i = self.segment(s)
         center = self.points[i] + self.directions[i] * (s - self.stations[i])
         if len(self.bend_stations):
-            bend = int(np.argmin(abs(self.bend_stations - s)))
-            offset = np.interp(s - self.bend_stations[bend], BEND_PREVIEW_STATIONS_M, self.bend_offsets[bend])
-            normal = np.array([-self.directions[i, 1], self.directions[i, 0]])
-            center -= offset * self.bend_signs[bend] * normal
+            distances = s - self.bend_stations
+            support = max(abs(BEND_PREVIEW_STATIONS_M[0]), BEND_PREVIEW_STATIONS_M[-1])
+            active = np.flatnonzero(abs(distances) < support)
+            if len(active):
+                weights = (1. - (distances[active] / support) ** 2) ** 2
+                offsets = [np.interp(distances[bend], BEND_PREVIEW_STATIONS_M, self.bend_offsets[bend]) *
+                           self.bend_signs[bend] for bend in active]
+                offset = float(np.dot(weights, offsets) / weights.sum())
+                heading = float(np.interp(s, self.stations, self.reference_angles))
+                normal = np.array([-math.sin(heading), math.cos(heading)])
+                center -= offset * normal
         return center
 
     def project(self, position, near):
@@ -782,7 +967,7 @@ def train_route_driver(env, net, online_steps):
     return model
 
 
-def select_on_map(net):
+def select_on_map(net, *, turn_penalty_m=TURN_PENALTY_M):
     import matplotlib.pyplot as plt
     from matplotlib.collections import LineCollection
 
@@ -814,7 +999,8 @@ def select_on_map(net):
             ax.set_title(f"Start: {lane}. Click the destination lane.")
         else:
             try:
-                plan = plan_route(net, start[0], lane, start_offset=start[1], end_offset=offset)
+                plan = plan_route(net, start[0], lane, start_offset=start[1], end_offset=offset,
+                                  turn_penalty_m=turn_penalty_m)
             except ValueError as exc:
                 ax.set_title(f"{exc}\nChoose a different destination or press Backspace.")
             else:
