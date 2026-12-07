@@ -1,0 +1,9 @@
+{
+  "scenario_name": "medium_mixed",
+  "description": "Evaluate medium test routes with moderate mixed traffic.",
+  "routes_file": "routes/test_routes.json",
+  "route_group": "medium",
+  "traffic": "mixed",
+  "density": "moderate",
+  "seed_base": 61001
+}

@@ -1,0 +1,2188 @@
+{
+  "status": "complete",
+  "requested_steps": 20000,
+  "seed": 7301,
+  "starting_residual_steps": 0,
+  "starting_residual_updates": 0,
+  "parent_timesteps": 44000,
+  "parent_updates": 11000,
+  "inherited_actor_log_std": {
+    "min": -3.703967332839966,
+    "mean": -3.1240270137786865,
+    "max": -2.443474054336548
+  },
+  "residual_limit": 0.2,
+  "clearance_weight": 1.0,
+  "clearance_margin_m": 0.2,
+  "warmup_steps": 256,
+  "window_count": 40,
+  "intermediate_checkpoints": [
+    {
+      "path": "models\\sac_body_control_20k_00005000_steps.zip",
+      "sha256": "ae35e21ad3e903b3929c3a732771023babdaa4594ad796f684940cd08d7a95b7",
+      "residual_steps": 5000
+    },
+    {
+      "path": "models\\sac_body_control_20k_00010000_steps.zip",
+      "sha256": "aca031dfcaaa3d3bc3c98e587397731b9c235029bbd19812e5b7092298d9681b",
+      "residual_steps": 10000
+    },
+    {
+      "path": "models\\sac_body_control_20k_00015000_steps.zip",
+      "sha256": "c677f32cf2d17a6e8741830a436b7218f9f25d99ec23b2f48d16385ddf5794ff",
+      "residual_steps": 15000
+    },
+    {
+      "path": "models\\sac_body_control_20k_00020000_steps.zip",
+      "sha256": "f23fffceb10cd8fc03ada56a2b5dc832269e3ae4a9046a57389d1b07e37ba86f",
+      "residual_steps": 20000
+    }
+  ],
+  "development_route_ids": [
+    "dev_long_01",
+    "dev_long_03",
+    "dev_medium_01",
+    "dev_medium_02",
+    "dev_medium_03",
+    "dev_short_01",
+    "dev_short_02",
+    "dev_short_03"
+  ],
+  "rejected_development_routes": [
+    {
+      "route_id": "dev_long_02",
+      "reason": "No feasible lane transition: -1288874129 -> -514761305#1"
+    }
+  ],
+  "checkpoint_sha256": "e23380d5f9ce0316bd85edccd8ecf0e80c964fea15fc58e1e6ab73675e62c671",
+  "development_routes_sha256": "0575d6572f79a66673760ab5354fb0480e9eac168902f8b29e1fe9d47b682f4e",
+  "map_sha256": "c67326a0c75ccfbe9cc80792e2af2d4a2f42ff10d8d279e295d53de6dfe4032f",
+  "source_sha256": {
+    "train_sac_route.py": "3edecfa87a1f3ab93fdd9d57c817c3e486c36e9c047b4085022a0b5865991ecd",
+    "train_sac_route_traffic.py": "6470a06da6b2a2bc64df1f78b77771abf2f269b913cec1cfe5464e92e73d03a8",
+    "train_sac_city_traffic.py": "fbb293832194089e169944dbd6da4448dcaef5e50328923c88c6b07856c009bc",
+    "train_sac_dense_traffic.py": "72ba7db0f69dce67d931aca2fcb5dcf1640d3ebadb8479064e4255d2d9451faf",
+    "train_sac_signals.py": "57569e4e8e35161cb20e4231ec8c54c2a8b34fb8bbea1be60932944404b2a074",
+    "merge_geometry.py": "321bbc09d87c9867a699ae50b31030d606ae10bae452cfc01a24ab6207173ade",
+    "train_sac_body_control.py": "74294f3cf6cb7985a2b01cfc086f3a71754f89774f1aea3345e8a22dcee9477b",
+    "ottawa_centretown\\experiments\\ottawa_env.py": "c3091a24b238c1360189784cf4660430f8914af996df0542963db5c312fb0192"
+  },
+  "residual_steps_total": 20000,
+  "residual_updates_total": 4936,
+  "new_residual_steps": 20000,
+  "new_residual_updates": 4936,
+  "windows_started": 219,
+  "completed_windows": [
+    {
+      "window": 34,
+      "route_id": "dev_long_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 86,
+      "failures": []
+    },
+    {
+      "window": 21,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 91,
+      "failures": []
+    },
+    {
+      "window": 18,
+      "route_id": "dev_medium_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 88,
+      "failures": []
+    },
+    {
+      "window": 39,
+      "route_id": "dev_long_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 93,
+      "failures": []
+    },
+    {
+      "window": 23,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 87,
+      "failures": []
+    },
+    {
+      "window": 24,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 94,
+      "failures": []
+    },
+    {
+      "window": 2,
+      "route_id": "dev_short_02",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 83,
+      "failures": []
+    },
+    {
+      "window": 14,
+      "route_id": "dev_medium_02",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 92,
+      "failures": []
+    },
+    {
+      "window": 37,
+      "route_id": "dev_long_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 88,
+      "failures": []
+    },
+    {
+      "window": 31,
+      "route_id": "dev_long_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 94,
+      "failures": []
+    },
+    {
+      "window": 17,
+      "route_id": "dev_medium_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 100,
+      "failures": []
+    },
+    {
+      "window": 30,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 90,
+      "failures": []
+    },
+    {
+      "window": 36,
+      "route_id": "dev_long_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 84,
+      "failures": []
+    },
+    {
+      "window": 7,
+      "route_id": "dev_short_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 293,
+      "failures": []
+    },
+    {
+      "window": 10,
+      "route_id": "dev_medium_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 74,
+      "failures": []
+    },
+    {
+      "window": 3,
+      "route_id": "dev_short_02",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 73,
+      "failures": []
+    },
+    {
+      "window": 0,
+      "route_id": "dev_short_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 89,
+      "failures": []
+    },
+    {
+      "window": 19,
+      "route_id": "dev_medium_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 90,
+      "failures": []
+    },
+    {
+      "window": 22,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 76,
+      "failures": []
+    },
+    {
+      "window": 38,
+      "route_id": "dev_long_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 83,
+      "failures": []
+    },
+    {
+      "window": 26,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 87,
+      "failures": []
+    },
+    {
+      "window": 35,
+      "route_id": "dev_long_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 91,
+      "failures": []
+    },
+    {
+      "window": 32,
+      "route_id": "dev_long_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 89,
+      "failures": []
+    },
+    {
+      "window": 11,
+      "route_id": "dev_medium_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 67,
+      "failures": []
+    },
+    {
+      "window": 4,
+      "route_id": "dev_short_02",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 83,
+      "failures": []
+    },
+    {
+      "window": 33,
+      "route_id": "dev_long_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 100,
+      "failures": []
+    },
+    {
+      "window": 13,
+      "route_id": "dev_medium_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 283,
+      "failures": []
+    },
+    {
+      "window": 9,
+      "route_id": "dev_medium_01",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 41,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 5,
+      "route_id": "dev_short_03",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 42,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 25,
+      "route_id": "dev_long_01",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 41,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 12,
+      "route_id": "dev_medium_01",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 43,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 15,
+      "route_id": "dev_medium_02",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 43,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 28,
+      "route_id": "dev_long_01",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 46,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 27,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 73,
+      "failures": []
+    },
+    {
+      "window": 16,
+      "route_id": "dev_medium_02",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 91,
+      "failures": []
+    },
+    {
+      "window": 8,
+      "route_id": "dev_medium_01",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 41,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 29,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 93,
+      "failures": []
+    },
+    {
+      "window": 6,
+      "route_id": "dev_short_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 94,
+      "failures": []
+    },
+    {
+      "window": 1,
+      "route_id": "dev_short_01",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 182,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 20,
+      "route_id": "dev_long_01",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 41,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 31,
+      "route_id": "dev_long_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 83,
+      "failures": []
+    },
+    {
+      "window": 19,
+      "route_id": "dev_medium_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 89,
+      "failures": []
+    },
+    {
+      "window": 21,
+      "route_id": "dev_long_01",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 49,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 0,
+      "route_id": "dev_short_01",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 43,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 12,
+      "route_id": "dev_medium_01",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 41,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 25,
+      "route_id": "dev_long_01",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 39,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 28,
+      "route_id": "dev_long_01",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 110,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 9,
+      "route_id": "dev_medium_01",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 44,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 37,
+      "route_id": "dev_long_03",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 43,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 13,
+      "route_id": "dev_medium_01",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 68,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 32,
+      "route_id": "dev_long_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 245,
+      "failures": []
+    },
+    {
+      "window": 29,
+      "route_id": "dev_long_01",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 45,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 22,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 77,
+      "failures": []
+    },
+    {
+      "window": 33,
+      "route_id": "dev_long_03",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 198,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 38,
+      "route_id": "dev_long_03",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 25,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 7,
+      "route_id": "dev_short_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 290,
+      "failures": []
+    },
+    {
+      "window": 10,
+      "route_id": "dev_medium_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 68,
+      "failures": []
+    },
+    {
+      "window": 4,
+      "route_id": "dev_short_02",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 95,
+      "failures": []
+    },
+    {
+      "window": 35,
+      "route_id": "dev_long_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 89,
+      "failures": []
+    },
+    {
+      "window": 20,
+      "route_id": "dev_long_01",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 41,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 27,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 259,
+      "failures": []
+    },
+    {
+      "window": 15,
+      "route_id": "dev_medium_02",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 42,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 5,
+      "route_id": "dev_short_03",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 42,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 11,
+      "route_id": "dev_medium_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 70,
+      "failures": []
+    },
+    {
+      "window": 30,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 91,
+      "failures": []
+    },
+    {
+      "window": 18,
+      "route_id": "dev_medium_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 89,
+      "failures": []
+    },
+    {
+      "window": 6,
+      "route_id": "dev_short_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 90,
+      "failures": []
+    },
+    {
+      "window": 24,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 100,
+      "failures": []
+    },
+    {
+      "window": 39,
+      "route_id": "dev_long_03",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 41,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 2,
+      "route_id": "dev_short_02",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 118,
+      "failures": []
+    },
+    {
+      "window": 3,
+      "route_id": "dev_short_02",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 78,
+      "failures": []
+    },
+    {
+      "window": 14,
+      "route_id": "dev_medium_02",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 46,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 34,
+      "route_id": "dev_long_03",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 42,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 16,
+      "route_id": "dev_medium_02",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 93,
+      "failures": []
+    },
+    {
+      "window": 23,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 91,
+      "failures": []
+    },
+    {
+      "window": 36,
+      "route_id": "dev_long_03",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 40,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 1,
+      "route_id": "dev_short_01",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 48,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 17,
+      "route_id": "dev_medium_03",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 43,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 8,
+      "route_id": "dev_medium_01",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 41,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 26,
+      "route_id": "dev_long_01",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 46,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 1,
+      "route_id": "dev_short_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 242,
+      "failures": []
+    },
+    {
+      "window": 29,
+      "route_id": "dev_long_01",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 46,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 8,
+      "route_id": "dev_medium_01",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 39,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 30,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 90,
+      "failures": []
+    },
+    {
+      "window": 33,
+      "route_id": "dev_long_03",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 41,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 15,
+      "route_id": "dev_medium_02",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 44,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 10,
+      "route_id": "dev_medium_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 76,
+      "failures": []
+    },
+    {
+      "window": 9,
+      "route_id": "dev_medium_01",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 41,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 24,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 94,
+      "failures": []
+    },
+    {
+      "window": 19,
+      "route_id": "dev_medium_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 95,
+      "failures": []
+    },
+    {
+      "window": 6,
+      "route_id": "dev_short_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 93,
+      "failures": []
+    },
+    {
+      "window": 12,
+      "route_id": "dev_medium_01",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 278,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 18,
+      "route_id": "dev_medium_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 91,
+      "failures": []
+    },
+    {
+      "window": 37,
+      "route_id": "dev_long_03",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 39,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 14,
+      "route_id": "dev_medium_02",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 90,
+      "failures": []
+    },
+    {
+      "window": 3,
+      "route_id": "dev_short_02",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 75,
+      "failures": []
+    },
+    {
+      "window": 26,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 90,
+      "failures": []
+    },
+    {
+      "window": 11,
+      "route_id": "dev_medium_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 68,
+      "failures": []
+    },
+    {
+      "window": 7,
+      "route_id": "dev_short_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 183,
+      "failures": []
+    },
+    {
+      "window": 34,
+      "route_id": "dev_long_03",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 41,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 20,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 93,
+      "failures": []
+    },
+    {
+      "window": 4,
+      "route_id": "dev_short_02",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 86,
+      "failures": []
+    },
+    {
+      "window": 16,
+      "route_id": "dev_medium_02",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 87,
+      "failures": []
+    },
+    {
+      "window": 35,
+      "route_id": "dev_long_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 90,
+      "failures": []
+    },
+    {
+      "window": 27,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 116,
+      "failures": []
+    },
+    {
+      "window": 0,
+      "route_id": "dev_short_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 93,
+      "failures": []
+    },
+    {
+      "window": 32,
+      "route_id": "dev_long_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 79,
+      "failures": []
+    },
+    {
+      "window": 36,
+      "route_id": "dev_long_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 82,
+      "failures": []
+    },
+    {
+      "window": 5,
+      "route_id": "dev_short_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 90,
+      "failures": []
+    },
+    {
+      "window": 21,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 84,
+      "failures": []
+    },
+    {
+      "window": 2,
+      "route_id": "dev_short_02",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 75,
+      "failures": []
+    },
+    {
+      "window": 17,
+      "route_id": "dev_medium_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 102,
+      "failures": []
+    },
+    {
+      "window": 25,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 97,
+      "failures": []
+    },
+    {
+      "window": 22,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 74,
+      "failures": []
+    },
+    {
+      "window": 23,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 278,
+      "failures": []
+    },
+    {
+      "window": 28,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 187,
+      "failures": []
+    },
+    {
+      "window": 39,
+      "route_id": "dev_long_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 98,
+      "failures": []
+    },
+    {
+      "window": 31,
+      "route_id": "dev_long_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 82,
+      "failures": []
+    },
+    {
+      "window": 38,
+      "route_id": "dev_long_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 90,
+      "failures": []
+    },
+    {
+      "window": 13,
+      "route_id": "dev_medium_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 90,
+      "failures": []
+    },
+    {
+      "window": 4,
+      "route_id": "dev_short_02",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 87,
+      "failures": []
+    },
+    {
+      "window": 33,
+      "route_id": "dev_long_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 330,
+      "failures": []
+    },
+    {
+      "window": 31,
+      "route_id": "dev_long_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 90,
+      "failures": []
+    },
+    {
+      "window": 22,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 79,
+      "failures": []
+    },
+    {
+      "window": 26,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 88,
+      "failures": []
+    },
+    {
+      "window": 6,
+      "route_id": "dev_short_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 93,
+      "failures": []
+    },
+    {
+      "window": 38,
+      "route_id": "dev_long_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 86,
+      "failures": []
+    },
+    {
+      "window": 16,
+      "route_id": "dev_medium_02",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 94,
+      "failures": []
+    },
+    {
+      "window": 39,
+      "route_id": "dev_long_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 98,
+      "failures": []
+    },
+    {
+      "window": 0,
+      "route_id": "dev_short_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 87,
+      "failures": []
+    },
+    {
+      "window": 30,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 90,
+      "failures": []
+    },
+    {
+      "window": 20,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 89,
+      "failures": []
+    },
+    {
+      "window": 15,
+      "route_id": "dev_medium_02",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 81,
+      "failures": []
+    },
+    {
+      "window": 2,
+      "route_id": "dev_short_02",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 69,
+      "failures": []
+    },
+    {
+      "window": 11,
+      "route_id": "dev_medium_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 75,
+      "failures": []
+    },
+    {
+      "window": 12,
+      "route_id": "dev_medium_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 90,
+      "failures": []
+    },
+    {
+      "window": 25,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 90,
+      "failures": []
+    },
+    {
+      "window": 24,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 97,
+      "failures": []
+    },
+    {
+      "window": 1,
+      "route_id": "dev_short_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 89,
+      "failures": []
+    },
+    {
+      "window": 3,
+      "route_id": "dev_short_02",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 73,
+      "failures": []
+    },
+    {
+      "window": 36,
+      "route_id": "dev_long_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 91,
+      "failures": []
+    },
+    {
+      "window": 18,
+      "route_id": "dev_medium_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 94,
+      "failures": []
+    },
+    {
+      "window": 7,
+      "route_id": "dev_short_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 88,
+      "failures": []
+    },
+    {
+      "window": 8,
+      "route_id": "dev_medium_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 90,
+      "failures": []
+    },
+    {
+      "window": 13,
+      "route_id": "dev_medium_01",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 197,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 23,
+      "route_id": "dev_long_01",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 41,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 21,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 99,
+      "failures": []
+    },
+    {
+      "window": 17,
+      "route_id": "dev_medium_03",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 37,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 27,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 258,
+      "failures": []
+    },
+    {
+      "window": 9,
+      "route_id": "dev_medium_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 87,
+      "failures": []
+    },
+    {
+      "window": 37,
+      "route_id": "dev_long_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 92,
+      "failures": []
+    },
+    {
+      "window": 5,
+      "route_id": "dev_short_03",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 39,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 35,
+      "route_id": "dev_long_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 90,
+      "failures": []
+    },
+    {
+      "window": 28,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 124,
+      "failures": []
+    },
+    {
+      "window": 10,
+      "route_id": "dev_medium_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 78,
+      "failures": []
+    },
+    {
+      "window": 19,
+      "route_id": "dev_medium_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 93,
+      "failures": []
+    },
+    {
+      "window": 32,
+      "route_id": "dev_long_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 77,
+      "failures": []
+    },
+    {
+      "window": 34,
+      "route_id": "dev_long_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 87,
+      "failures": []
+    },
+    {
+      "window": 14,
+      "route_id": "dev_medium_02",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 93,
+      "failures": []
+    },
+    {
+      "window": 29,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 90,
+      "failures": []
+    },
+    {
+      "window": 11,
+      "route_id": "dev_medium_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 73,
+      "failures": []
+    },
+    {
+      "window": 28,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 210,
+      "failures": []
+    },
+    {
+      "window": 24,
+      "route_id": "dev_long_01",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 40,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 5,
+      "route_id": "dev_short_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 86,
+      "failures": []
+    },
+    {
+      "window": 30,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 92,
+      "failures": []
+    },
+    {
+      "window": 17,
+      "route_id": "dev_medium_03",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 42,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 14,
+      "route_id": "dev_medium_02",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 242,
+      "failures": []
+    },
+    {
+      "window": 32,
+      "route_id": "dev_long_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 96,
+      "failures": []
+    },
+    {
+      "window": 31,
+      "route_id": "dev_long_03",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 29,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 23,
+      "route_id": "dev_long_01",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 41,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 26,
+      "route_id": "dev_long_01",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 41,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 21,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 86,
+      "failures": []
+    },
+    {
+      "window": 1,
+      "route_id": "dev_short_01",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 216,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 16,
+      "route_id": "dev_medium_02",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 42,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 35,
+      "route_id": "dev_long_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 92,
+      "failures": []
+    },
+    {
+      "window": 3,
+      "route_id": "dev_short_02",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 75,
+      "failures": []
+    },
+    {
+      "window": 20,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 87,
+      "failures": []
+    },
+    {
+      "window": 37,
+      "route_id": "dev_long_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 87,
+      "failures": []
+    },
+    {
+      "window": 27,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 210,
+      "failures": []
+    },
+    {
+      "window": 15,
+      "route_id": "dev_medium_02",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 86,
+      "failures": []
+    },
+    {
+      "window": 33,
+      "route_id": "dev_long_03",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 41,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 29,
+      "route_id": "dev_long_01",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 150,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 25,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 91,
+      "failures": []
+    },
+    {
+      "window": 12,
+      "route_id": "dev_medium_01",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 57,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 0,
+      "route_id": "dev_short_01",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 40,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 4,
+      "route_id": "dev_short_02",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 33,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 13,
+      "route_id": "dev_medium_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 224,
+      "failures": []
+    },
+    {
+      "window": 36,
+      "route_id": "dev_long_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 88,
+      "failures": []
+    },
+    {
+      "window": 6,
+      "route_id": "dev_short_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 92,
+      "failures": []
+    },
+    {
+      "window": 38,
+      "route_id": "dev_long_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 88,
+      "failures": []
+    },
+    {
+      "window": 10,
+      "route_id": "dev_medium_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 78,
+      "failures": []
+    },
+    {
+      "window": 9,
+      "route_id": "dev_medium_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 83,
+      "failures": []
+    },
+    {
+      "window": 19,
+      "route_id": "dev_medium_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 86,
+      "failures": []
+    },
+    {
+      "window": 18,
+      "route_id": "dev_medium_03",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 38,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 8,
+      "route_id": "dev_medium_01",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 39,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 39,
+      "route_id": "dev_long_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 100,
+      "failures": []
+    },
+    {
+      "window": 2,
+      "route_id": "dev_short_02",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 217,
+      "failures": []
+    },
+    {
+      "window": 34,
+      "route_id": "dev_long_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 91,
+      "failures": []
+    },
+    {
+      "window": 7,
+      "route_id": "dev_short_03",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 225,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 22,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 73,
+      "failures": []
+    },
+    {
+      "window": 20,
+      "route_id": "dev_long_01",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 41,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 7,
+      "route_id": "dev_short_03",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 40,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 32,
+      "route_id": "dev_long_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 207,
+      "failures": []
+    },
+    {
+      "window": 23,
+      "route_id": "dev_long_01",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 42,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 14,
+      "route_id": "dev_medium_02",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 39,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 33,
+      "route_id": "dev_long_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 118,
+      "failures": []
+    },
+    {
+      "window": 19,
+      "route_id": "dev_medium_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 94,
+      "failures": []
+    },
+    {
+      "window": 0,
+      "route_id": "dev_short_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 84,
+      "failures": []
+    },
+    {
+      "window": 34,
+      "route_id": "dev_long_03",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 38,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 4,
+      "route_id": "dev_short_02",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 31,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 36,
+      "route_id": "dev_long_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 93,
+      "failures": []
+    },
+    {
+      "window": 35,
+      "route_id": "dev_long_03",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 37,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 16,
+      "route_id": "dev_medium_02",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 44,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 29,
+      "route_id": "dev_long_01",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 36,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 38,
+      "route_id": "dev_long_03",
+      "arrived": false,
+      "failed": true,
+      "truncated": false,
+      "steps": 32,
+      "failures": [
+        "out_of_lane"
+      ]
+    },
+    {
+      "window": 21,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 96,
+      "failures": []
+    },
+    {
+      "window": 27,
+      "route_id": "dev_long_01",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 107,
+      "failures": []
+    },
+    {
+      "window": 5,
+      "route_id": "dev_short_03",
+      "arrived": true,
+      "failed": false,
+      "truncated": false,
+      "steps": 92,
+      "failures": []
+    }
+  ],
+  "arrivals": 150,
+  "failures": 68,
+  "timeouts": 0,
+  "failure_counts": {
+    "out_of_lane": 68
+  },
+  "residual_changed": true,
+  "critic_changed": true,
+  "frozen_actor_unchanged": true,
+  "pedal_unchanged": true,
+  "initial_actions_exact": true,
+  "reload_predictions_exact": true,
+  "output_sha256": "a8cc76c2884f28c697a852a801fecbc3300904882c5ddc59e7fa07e658886f33"
+}

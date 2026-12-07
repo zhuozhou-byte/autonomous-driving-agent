@@ -1,0 +1,51 @@
+{
+  "method": "supervised_steering_calibration",
+  "reinforcement_learning_updates": 0,
+  "model_file": "C:\\Users\\Legion\\Documents\\ChatGPT\\ELG 5255\\tmp\\sac_ottawa\\models\\sac_steering_calibrated.zip",
+  "baseline_file": "C:\\Users\\Legion\\Documents\\ChatGPT\\ELG 5255\\tmp\\sac_ottawa\\models\\sac_dense_traffic.zip",
+  "baseline_sha256": "86027d3b84e338585daa4e6def66edd0f5b7a5cc10daf151edd692f1f3bc521a",
+  "model_sha256": "e23380d5f9ce0316bd85edccd8ecf0e80c964fea15fc58e1e6ab73675e62c671",
+  "script_sha256": "958fe8e64d56bcd658573b14176ee02099491d1a4197a18be4a0804d8815e07d",
+  "teacher_source_sha256": "a63fbd7f23457758310d1d6136a560470e819ff875cb29cc3044c7a948586167",
+  "vehicle_source_sha256": "65073fc1851446f5ffbc84d2e76a48cf35812a0feb8177cc4659d0e190de1811",
+  "baseline_timesteps": 44000,
+  "model_timesteps": 44000,
+  "baseline_sac_updates": 11000,
+  "model_sac_updates": 11000,
+  "wheelbase_m": 2.46894,
+  "maximum_steering_deg": 40.0,
+  "preview_m": 3.5,
+  "seed": 260618,
+  "training_samples": 8192,
+  "evaluation_samples": 16385,
+  "training_evaluation_overlap": 0,
+  "route_or_test_trace_training_data": false,
+  "training_bearings_sha256": "349f5663e6ae45239e6246ec9f6338534f7a6427158828d40de84b3bacbafdc7",
+  "batch_size": 512,
+  "supervised_updates": 5000,
+  "learning_rate": 0.001,
+  "final_learning_rate": 0.0001,
+  "loss": "post_tanh_mse",
+  "before": {
+    "max_abs_error": 0.047968775033950806,
+    "rms_error": 0.023562641814351082,
+    "unsaturated_max_abs_error": 0.047968775033950806,
+    "unsaturated_rms_error": 0.030766531825065613
+  },
+  "after": {
+    "max_abs_error": 0.008956730365753174,
+    "rms_error": 0.001211495022289455,
+    "unsaturated_max_abs_error": 0.002596616744995117,
+    "unsaturated_rms_error": 0.0004313274985179305
+  },
+  "changed_policy_tensors": [
+    "actor.mu.steer.0.weight",
+    "actor.mu.steer.0.bias",
+    "actor.mu.steer.2.weight",
+    "actor.mu.steer.2.bias",
+    "actor.mu.steer.4.weight"
+  ],
+  "frozen_policy_tensors_verified": 44,
+  "all_nonsteering_policy_tensors_bitwise_unchanged": true,
+  "saved_reload_verified": true
+}

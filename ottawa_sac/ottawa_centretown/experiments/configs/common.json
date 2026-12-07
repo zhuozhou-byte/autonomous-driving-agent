@@ -1,0 +1,26 @@
+{
+  "experiment_name": "ottawa_centretown_experiments",
+  "map_file": "../map/centretown.net.xml",
+  "routes_directory": "routes",
+  "results_directory": "results",
+  "scenario": {"day_type": "non_holiday_weekday", "local_time": "12:00"},
+  "route_sampling": {
+    "development_seed": 41001,
+    "formal_seed": 51001,
+    "routes_per_group": 50,
+    "length_groups_m": {
+      "short": [300, 800],
+      "medium": [800, 1500],
+      "long": [1500, 3000]
+    },
+    "minimum_endpoint_edge_length_m": 30,
+    "boundary_margin_m": 30,
+    "require_main_connected_component": true,
+    "enforce_source_restrictions": true,
+    "allow_duplicate_routes": false,
+    "exclude_development_routes": true,
+    "require_feasible_lane_path": true,
+    "length_basis": "driving_path",
+    "maximum_attempts": 50000
+  }
+}
