@@ -10,12 +10,8 @@ __pycache__/
 
 # Keep only the selected model snapshots
 /models/*
-!/models/ppo_curve.zip
-!/models/ppo_yellow.zip
-!/models/ppo_exit_recovery.zip
-!/models/ppo_smooth_stop.zip
-!/models/ppo_smooth_refined.zip
-!/models/sac_signals.zip
+!/models/ppo_traffic_speed.zip
+!/models/ppo_sumo_steering.zip
 !/models/sac_dense_traffic.zip
 
 # Local shortcuts and planning documents
