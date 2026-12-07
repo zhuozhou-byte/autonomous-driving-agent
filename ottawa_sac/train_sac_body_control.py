@@ -24,7 +24,7 @@ from stable_baselines3.common.callbacks import BaseCallback
 np, torch, SAC, route = city.np, city.torch, city.SAC, city.route
 ROOT = Path(__file__).resolve().parent
 DEVELOPMENT_ROUTES = ottawa.EXPERIMENT_DIR / "routes/initial_test_routes.json"
-BASE_MODEL = ROOT / "models/sac_body_control_10k.zip"
+BASE_MODEL = ROOT.parent / "models/sac_body_control_10k.zip"
 RESIDUAL_LIMIT = 0.20
 RESIDUAL_HIDDEN = 32
 MIRROR = (-1., -1., 1., -1., -1., -1.)

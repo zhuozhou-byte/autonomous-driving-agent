@@ -126,8 +126,9 @@ class EvaluationValidationTests(unittest.TestCase):
 class ModelAndArtifactTests(unittest.TestCase):
     def test_checkpoint_metadata_and_hash(self):
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            path = root / report.MODEL_FILE
+            root = Path(directory) / "ottawa_sac"
+            root.mkdir()
+            path = root.parent / report.MODEL_FILE
             path.parent.mkdir()
             data = dict(num_timesteps=10000, _n_updates=2435, body_control_parent_timesteps=44000,
                         body_control_parent_updates=11000)

@@ -12,6 +12,7 @@ __pycache__/
 /models/*
 !/models/ppo_traffic_speed.zip
 !/models/ppo_sumo_steering.zip
+!/models/sac_body_control_10k.zip
 
 # Local shortcuts and planning documents
 *.lnk

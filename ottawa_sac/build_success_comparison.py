@@ -129,7 +129,7 @@ def validate_documents(documents, expected, hashes):
 
 
 def model_record(root, manifest):
-    path = root / MODEL_FILE
+    path = root.parent / MODEL_FILE
     require(digest(path) == manifest["model_sha256"], "Selected model hash differs")
     with ZipFile(path) as archive:
         data = json.loads(archive.read("data"))
@@ -149,7 +149,7 @@ def statistics(rows):
 
 def build_report(root=ROOT):
     expected, hashes = benchmark(root)
-    hashes["model_sha256"] = digest(root / MODEL_FILE)
+    hashes["model_sha256"] = digest(root.parent / MODEL_FILE)
     documents = {name: read(root / name) for name in EVALUATION_FILES}
     rows, manifest = validate_documents(documents, expected, hashes)
     for name in PHYSICS_FILES:
