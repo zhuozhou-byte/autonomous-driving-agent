@@ -20,6 +20,8 @@ EXPOSURE_KEYS = ("peak_active", "mean_active_npcs", "time_with_8plus_npcs_s", "s
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", type=Path, default=Path(__file__).resolve().parent)
+    parser.add_argument("--model", type=Path,
+                        help="Checkpoint path, relative to --project unless absolute.")
     parser.add_argument("--fixtures", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--shard", type=int, choices=(0, 1))
@@ -44,7 +46,7 @@ def main():
         def reset(self, *args, **kwargs):
             self.exposure_time = {count: 0. for count in (12, 13, 16)}
             result = super().reset(*args, **kwargs)
-            assert self.population.settings == d.DENSITY_SETTINGS["dense"]
+            assert self.population.settings == d.DENSITY_SETTINGS[self.density]
             return result
 
         def step(self, action):
@@ -57,26 +59,39 @@ def main():
 
     d.DenseTrafficEnv = ExposureEnv
     d.torch.set_num_threads(1)
-    model_path = source / "models/sac_dense_traffic.zip"
+    model_path = args.model or d.MODEL_FILE
+    if not model_path.is_absolute():
+        model_path = source / model_path
+    if not model_path.is_file():
+        parser.error(f"Checkpoint not found: {model_path}")
     model = d.SAC.load(model_path, device="cpu")
     hashes = {name: evaluate.digest(source / name) for name in evaluate.RUNTIME_FILES}
-    default = copy.deepcopy(d.DENSITY_SETTINGS["dense"])
-    report = dict(status="running", source_sha256=hashes, model_sha256=evaluate.digest(model_path),
+    default = copy.deepcopy(d.DENSITY_SETTINGS)
+    profiles = {"dense12": ("dense", default["dense"]),
+                "stress16": ("dense", STRESS_SETTINGS),
+                "moderate9": ("moderate", default["moderate"])}
+    unknown_profiles = {fixture.get("profile", "dense12") for fixture in fixtures} - profiles.keys()
+    if unknown_profiles:
+        parser.error(f"Unknown traffic profiles: {sorted(unknown_profiles)}")
+    report = dict(status="running", source_sha256=hashes, model_file=model_path.name,
+        model_sha256=evaluate.digest(model_path),
         saved_timesteps=model.num_timesteps, evaluator_sha256=evaluate.digest(evaluate.__file__),
         runner_sha256=evaluate.digest(__file__), fixture_sha256=evaluate.digest(args.fixtures),
         max_steps=30000, versions={name: importlib.metadata.version(name) for name in
             ("stable-baselines3", "gymnasium", "torch", "numpy")}, rows=[])
     args.output.parent.mkdir(parents=True, exist_ok=True)
     for fixture in fixtures:
-        settings = STRESS_SETTINGS if fixture.get("profile") == "stress16" else default
-        d.DENSITY_SETTINGS["dense"] = copy.deepcopy(settings)
+        profile = fixture.get("profile", "dense12")
+        density, settings = profiles[profile]
+        fixture = dict(fixture, density=density)
+        d.DENSITY_SETTINGS[density] = copy.deepcopy(settings)
         try:
             map_path = Path(fixture["map"])
             if not map_path.is_absolute():
                 map_path = args.fixtures.resolve().parent / map_path
             row = evaluate.run_case(d, model, fixture, map_path, "mixed", "sac", 30000)
         finally:
-            d.DENSITY_SETTINGS["dense"] = copy.deepcopy(default)
+            d.DENSITY_SETTINGS[density] = copy.deepcopy(default[density])
         info = row.get("terminal_info", {})
         row.update(cohort=fixture["cohort"], profile=fixture.get("profile", "dense12"), density_settings=settings,
                    exposure={name: info.get(name) for name in EXPOSURE_KEYS})

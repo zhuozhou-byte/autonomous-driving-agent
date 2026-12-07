@@ -92,7 +92,8 @@ def run_case(d, model, fixture, map_path, traffic, controller, max_steps):
     row = dict(case_id=fixture["case_id"], traffic=traffic, controller=controller,
                fixture=fixture, map_sha256=digest(map_path), passed=False)
     try:
-        env = d.DenseTrafficEnv(map_path, traffic=traffic, density="dense", exit_queue=fixture.get("exit_queue", False))
+        env = d.DenseTrafficEnv(map_path, traffic=traffic, density=fixture.get("density", "dense"),
+                                exit_queue=fixture.get("exit_queue", False))
         planning = True
         plan = d.route.plan_route(env.net, fixture["start"], fixture["end"],
                                   start_offset=fixture.get("start_offset"), end_offset=fixture.get("end_offset"),
@@ -192,7 +193,7 @@ def main():
     import train_sac_dense_traffic as d
     d.torch.set_num_threads(1)
     source = {name: digest(args.project / name) for name in RUNTIME_FILES}
-    model_path = args.project / "models/sac_dense_traffic.zip"
+    model_path = d.MODEL_FILE
     model = d.SAC.load(model_path, device="cpu")
     data = json.loads(args.fixtures.read_text())
     fixtures = data["fixtures"]

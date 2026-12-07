@@ -12,7 +12,7 @@ __pycache__/
 /models/*
 !/models/ppo_traffic_speed.zip
 !/models/ppo_sumo_steering.zip
-!/models/sac_dense_traffic.zip
+!/models/sac_best_44k.zip
 
 # Local shortcuts and planning documents
 *.lnk

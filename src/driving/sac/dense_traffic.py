@@ -24,7 +24,7 @@ from driving.sac import city_traffic as city
 from driving.sac import cli, imitation, route, route_planner
 from driving.sac.geometry import PlanGeometry
 
-MODEL_FILE = paths.MODELS_DIR / "sac_dense_traffic.zip"
+MODEL_FILE = paths.MODELS_DIR / "sac_best_44k.zip"
 DEFAULT_MAP = paths.REGION_NET
 TRAIN_SEED = 523
 TRAIN_SEEDS = (120_000, 720_000)

@@ -14,10 +14,21 @@
 <div class="eyebrow">SAC / SUMO / METADRIVE</div>
 <h1>Driving through changing traffic</h1>
 <p>Continuous turn references, validated SAC driving and one canonical project bundle.</p>
-<div class="subtle">35/35 map tests passed &middot; 22 fresh + 13 retained &middot; unchanged 44,000-step SAC model &middot; 6 December 2026</div>
+<div class="subtle">Selected SAC: 47/47 clean arrivals &middot; 94 fresh paired simulations &middot; 44,000-step checkpoint</div>
 </header>
+<section id="checkpoint-selection">
+<h2>Selected checkpoint: sac_best_44k.zip</h2>
+<p><a href="../models/sac_best_44k.zip">sac_best_44k.zip</a> is the winner of the latest comparison. Both checkpoints ran the same 47 routes, seeds and traffic settings, for <strong>94 fresh simulations</strong>.</p>
+<table><thead><tr><th>Checkpoint</th><th>Clean arrivals</th><th>Yield violations</th><th>Selection</th></tr></thead><tbody>
+<tr><td>44,000 training steps</td><td>47 / 47</td><td>0</td><td>Selected</td></tr>
+<tr><td>94,000 training steps</td><td>43 / 47</td><td>4</td><td>Not selected</td></tr>
+</tbody></table>
+<p>The newer 94,000-step candidate failed four junction-yielding cases. Both models passed the eight new-seed confirmation cases. The selected file contains the same validated 44,000-step weights under a clearer name; this comparison did not train new weights.</p>
+<p><a href="../results/sac_model_comparison.json">sac_model_comparison.json</a> contains the paired results, checkpoint hashes, selection rules and failure traces.</p>
+<pre>python evaluate_sac_extended.py --model models/sac_best_44k.zip --fixtures results/sac_model_comparison.json --output results/sac_model_rerun.json</pre>
+</section>
 <section id="latest-map-results">
-<h2>Latest eight-map validation: 35/35 passed</h2>
+<h2>Previous eight-map validation: 35/35 passed</h2>
 <p>The combined suite contains <strong>22 fresh tests</strong> on four repaired maps and <strong>13 retained results</strong> on four unchanged maps. The five previously rejected start/end requests now reach their destinations. Five additional tests use the 16-vehicle traffic profile. All 22 fresh runs arrived with no recorded violations.</p>
 <p>Local turn geometry was repaired in <code>sumo_region.net.xml</code>, <code>sumo_dense_test.net.xml</code>, <code>sumo_large_grid.net.xml</code> and <code>sumo_complex_curves.net.xml</code>. Original endpoint coordinates, lane widths and speed limits were preserved. The same 44,000-step SAC checkpoint and runtime code were used.</p>
 <table><thead><tr><th>Map</th><th>Passed / runs</th><th>Evidence</th></tr></thead><tbody>
@@ -320,7 +331,7 @@ $env:PYTHONPATH = "$env:SUMO_HOME\tools;$env:PYTHONPATH"
 python train_sac_dense_traffic.py --help</code></pre>
 <h3>Select a route and drive</h3>
 <p>The two large maps are centered for the MetaDrive importer. This command opens the curved network:
-click a start and destination, then press Enter to run the saved <code>models/sac_dense_traffic.zip</code> policy.</p>
+click a start and destination, then press Enter to run the saved <code>models/sac_best_44k.zip</code> policy.</p>
 <pre><code>python train_sac_dense_traffic.py --map sumo_large_complex.net.xml --pick --render</code></pre>
 <p>Use <code>--map sumo_large_grid.net.xml</code> to select the large grid instead.</p>
 <p>For temporary closures with revised reopening times, append:</p>
@@ -339,7 +350,8 @@ The exact observer and runner source are archived in <a href="../results/sac_lar
 <tr><td><a href="../train_sac_route.py">train_sac_route.py</a></td><td>SUMO route planning, route geometry and base reward.</td></tr>
 <tr><td><a href="../train_sac_route_traffic.py">train_sac_route_traffic.py</a></td><td>Following policy components and reward constants.</td></tr>
 <tr><td><a href="../train_sac_signals.py">train_sac_signals.py</a></td><td>SUMO signals, MetaDrive integration and policy components needed by the saved model.</td></tr>
-<tr><td><a href="../models/sac_dense_traffic.zip">models/sac_dense_traffic.zip</a></td><td>Validated current checkpoint, unchanged.</td></tr>
+<tr><td><a href="../models/sac_best_44k.zip">models/sac_best_44k.zip</a></td><td>Selected 44,000-step checkpoint: 47/47 clean arrivals in the latest paired comparison.</td></tr>
+<tr><td><a href="../results/sac_model_comparison.json">sac_model_comparison.json</a></td><td>94 fresh simulations comparing the 44,000-step and 94,000-step checkpoints.</td></tr>
 <tr><td><a href="../evaluate_sac_extended.py">evaluate_sac_extended.py</a> / <a href="../evaluate_sac_complex.py">evaluate_sac_complex.py</a></td><td>Explicit-route evaluation, traffic profiles and failure evidence.</td></tr>
 <tr><td><a href="../sumo_large_complex.net.xml">sumo_large_complex.net.xml</a> / <a href="../sumo_large_grid.net.xml">sumo_large_grid.net.xml</a></td><td>Centered large maps used for the 3-6 km tests and interactive driving.</td></tr>
 <tr><td><a href="../sumo_complex_curves.net.xml">sumo_complex_curves.net.xml</a> / <a href="../sumo_complex_curves_wide_corner.net.xml">sumo_complex_curves_wide_corner.net.xml</a></td><td>Curved-road regression networks, including the wide-corner variant.</td></tr>
@@ -352,5 +364,5 @@ The exact observer and runner source are archived in <a href="../results/sac_lar
 
 </tbody></table>
 </section>
-<footer>Latest map validation: <a href="../results/sac_map_tests.json">sac_map_tests.json</a>. Earlier long-route suite: <a href="../results/sac_large_map_tests.json">sac_large_map_tests.json</a>. Expanded tests: <a href="../results/sac_postfix_tests.json">sac_postfix_tests.json</a>. Reference repair: <a href="../results/sac_reference_fix.json">sac_reference_fix.json</a>. The replay and video work offline.</footer>
+<footer>Latest checkpoint comparison: <a href="../results/sac_model_comparison.json">sac_model_comparison.json</a>. Previous map validation: <a href="../results/sac_map_tests.json">sac_map_tests.json</a>. Earlier long-route suite: <a href="../results/sac_large_map_tests.json">sac_large_map_tests.json</a>. Expanded tests: <a href="../results/sac_postfix_tests.json">sac_postfix_tests.json</a>. Reference repair: <a href="../results/sac_reference_fix.json">sac_reference_fix.json</a>. The replay and video work offline.</footer>
 </main></body></html>

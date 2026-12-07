@@ -10,7 +10,7 @@ from metadrive.manager.base_manager import BaseManager
 route, traffic, junction = city.route, city.traffic, city.junction
 np, torch, SAC = city.np, city.torch, city.SAC
 PROJECT_DIR = Path(__file__).resolve().parent
-MODEL_FILE = PROJECT_DIR / "models" / "sac_dense_traffic.zip"
+MODEL_FILE = PROJECT_DIR / "models" / "sac_best_44k.zip"
 DEFAULT_MAP = PROJECT_DIR / "sumo_region.net.xml"
 TRAIN_SEED = 523
 TRAIN_SEEDS = (120_000, 720_000)
