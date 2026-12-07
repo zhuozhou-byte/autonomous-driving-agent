@@ -1,4 +1,4 @@
-"""Train an SAC steering residual on corners from the nine Ottawa development routes.
+"""Continue SAC steering-residual training on Ottawa development-route corners.
 
 The checkpoint includes its training configuration and source hashes. Optional
 --report and --checkpoint-every explicitly enable additional training artifacts.
@@ -24,7 +24,7 @@ from stable_baselines3.common.callbacks import BaseCallback
 np, torch, SAC, route = city.np, city.torch, city.SAC, city.route
 ROOT = Path(__file__).resolve().parent
 DEVELOPMENT_ROUTES = ottawa.EXPERIMENT_DIR / "routes/initial_test_routes.json"
-BASE_MODEL = ROOT / "models/sac_steering_calibrated.zip"
+BASE_MODEL = ROOT / "models/sac_body_control_10k.zip"
 RESIDUAL_LIMIT = 0.20
 RESIDUAL_HIDDEN = 32
 MIRROR = (-1., -1., 1., -1., -1., -1.)
@@ -35,10 +35,6 @@ EXIT_M = 26.0
 MIN_WINDOW_M = 25.0
 CLEARANCE_MARGIN_M = 0.20
 CLEARANCE_WEIGHT = 1.0
-LEARNING_RATE = 0.0001
-BATCH_SIZE = 64
-BUFFER_SIZE = 50_000
-TRAIN_FREQUENCY = 4
 WARMUP_STEPS = 256
 PROGRESS_INTERVAL = 1000
 DEFAULT_SEED = 7301
@@ -94,29 +90,14 @@ class BodySAC(SAC):
         return super()._sample_action(learning_starts=0, action_noise=action_noise, n_envs=n_envs)
 
 
-def upgrade_model(checkpoint, env, seed, warmup_steps=WARMUP_STEPS):
-    """Copy baseline weights without copying its incompatible actor optimizer."""
-    baseline = SAC.load(checkpoint, device="cpu")
-    if isinstance(baseline.actor.mu, BodyControls):
-        model = BodySAC.load(checkpoint, env=env, device="cpu", seed=seed)
-        model.learning_starts = model.num_timesteps + warmup_steps
-        return model, baseline
-    if baseline.observation_space.shape != (24,) or type(baseline.actor.mu) is not city.CityControls:
-        raise ValueError("Expected the original 24-input CityControls checkpoint.")
-    kwargs = copy.deepcopy(baseline.policy_kwargs)
-    if kwargs.get("use_sde") or kwargs.get("share_features_extractor") or kwargs["net_arch"]["pi"]:
-        raise ValueError("The residual requires an unshared, flat SAC actor without gSDE.")
-    model = BodySAC(BodyPolicy, env, policy_kwargs=kwargs, learning_rate=LEARNING_RATE,
-                learning_starts=warmup_steps, buffer_size=BUFFER_SIZE, batch_size=BATCH_SIZE,
-                train_freq=TRAIN_FREQUENCY, gradient_steps=1, ent_coef="auto_0.01",
-                gamma=baseline.gamma, tau=baseline.tau, seed=seed, device="cpu", verbose=0)
-    missing, unexpected = model.actor.load_state_dict(baseline.actor.state_dict(), strict=False)
-    if unexpected or any(not (name.startswith("mu.residual.") or name == "mu.mirror") for name in missing):
-        raise RuntimeError(f"Unexpected actor migration: {missing}, {unexpected}")
-    model.critic.load_state_dict(baseline.critic.state_dict())
-    model.critic_target.load_state_dict(baseline.critic_target.state_dict())
-    model.body_control_parent_timesteps = baseline.num_timesteps
-    model.body_control_parent_updates = baseline._n_updates
+def resume_model(checkpoint, env, seed, warmup_steps=WARMUP_STEPS):
+    """Restore the residual, optimizers and counters; warm up a fresh replay buffer."""
+    baseline = BodySAC.load(checkpoint, device="cpu")
+    if (baseline.observation_space.shape != (24,) or not isinstance(baseline.policy, BodyPolicy)
+            or not isinstance(baseline.actor.mu, BodyControls)):
+        raise ValueError("Expected a 24-input BodyPolicy checkpoint.")
+    model = BodySAC.load(checkpoint, env=env, device="cpu", seed=seed)
+    model.learning_starts = model.num_timesteps + warmup_steps
     return model, baseline
 
 
@@ -301,7 +282,7 @@ class TrainingAudit(BaseCallback):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--steps", required=True, type=int, help="SAC rollout steps; zero only upgrades the checkpoint")
+    parser.add_argument("--steps", required=True, type=int, help="Additional SAC rollout steps; zero checks and re-saves the checkpoint")
     parser.add_argument("--output", required=True, type=Path, help="New checkpoint .zip; existing files are refused")
     parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
     parser.add_argument("--checkpoint", type=Path, default=BASE_MODEL)
@@ -315,7 +296,7 @@ def main():
     if args.output.suffix.lower() != ".zip" or args.output.exists():
         parser.error("Choose a new output filename ending in .zip.")
     if args.steps and args.steps <= args.warmup_steps:
-        parser.error("Training steps must exceed warmup steps; use --steps 0 for an upgrade only.")
+        parser.error("Training steps must exceed warmup steps; use --steps 0 to check and re-save only.")
     if args.report is not None and (args.report.exists() or args.report.resolve() == args.output.resolve()):
         parser.error("Choose a new report path distinct from the model output.")
     torch.set_num_threads(1)
@@ -325,11 +306,11 @@ def main():
     sources = {str(path.relative_to(ROOT)): digest(path) for path in source_paths}
     env = BodyWindowEnv(seed=args.seed, clearance_weight=args.clearance_weight)
     try:
-        model, baseline = upgrade_model(args.checkpoint, env, args.seed, args.warmup_steps)
+        model, baseline = resume_model(args.checkpoint, env, args.seed, args.warmup_steps)
         observations = np.random.default_rng(args.seed).uniform(-1., 1., (512, 24)).astype(np.float32)
         inherited_actions = baseline.predict(observations, deterministic=True)[0]
         if not np.array_equal(inherited_actions, model.predict(observations, deterministic=True)[0]):
-            raise RuntimeError("The zero-initialized residual changed baseline actions.")
+            raise RuntimeError("Resuming changed checkpoint actions.")
         before = frozen_state(model)
         residual_before = {name: value.clone() for name, value in model.actor.mu.residual.state_dict().items()}
         critic_before = {name: value.clone() for name, value in model.critic.state_dict().items()}

@@ -1,4 +1,4 @@
-"""Check residual migration, symmetry, optimizer reload and exact route clipping."""
+"""Check residual continuation, symmetry, optimizer reload and exact route clipping."""
 
 import tempfile
 import unittest
@@ -24,10 +24,16 @@ class BodyControlTests(unittest.TestCase):
         cls.samples = np.random.default_rng(19).uniform(-1., 1., (256, 24)).astype(np.float32)
 
     def make_model(self):
-        return body.upgrade_model(body.BASE_MODEL, SpaceOnlyEnv(), 19)
+        return body.resume_model(body.BASE_MODEL, SpaceOnlyEnv(), 19)
 
-    def test_upgrade_preserves_actions_distribution_and_optimizer_scope(self):
+    def test_resume_preserves_actions_distribution_counters_and_optimizer_scope(self):
         model, baseline = self.make_model()
+        self.assertIsInstance(model, body.BodySAC)
+        self.assertEqual(model.num_timesteps, 10_000)
+        self.assertEqual(model._n_updates, 2_435)
+        self.assertEqual(model.learning_starts, 10_000 + body.WARMUP_STEPS)
+        self.assertEqual(model.body_control_parent_timesteps, 44_000)
+        self.assertEqual(model.body_control_parent_updates, 11_000)
         np.testing.assert_array_equal(model.predict(self.samples, deterministic=True)[0],
                                       baseline.predict(self.samples, deterministic=True)[0])
         observations = torch.from_numpy(self.samples)
@@ -98,10 +104,12 @@ class BodyControlTests(unittest.TestCase):
             loaded.set_logger(configure(format_strings=[]))
             loaded.train(gradient_steps=1, batch_size=32)
             body.assert_frozen(loaded, before)
-            resumed, _ = body.upgrade_model(checkpoint, SpaceOnlyEnv(), 19, warmup_steps=64)
+            resumed, _ = body.resume_model(checkpoint, SpaceOnlyEnv(), 19, warmup_steps=64)
             self.assertIsInstance(resumed, body.BodySAC)
             self.assertEqual(resumed.learning_starts, model.num_timesteps + 64)
             self.assertEqual(resumed._n_updates, model._n_updates)
+            self.assertEqual(resumed.body_control_parent_timesteps, 44_000)
+            self.assertEqual(resumed.body_control_parent_updates, 11_000)
             body.assert_frozen(resumed, before)
 
     def test_clipping_keeps_geometry_widths_and_shifted_signals(self):
