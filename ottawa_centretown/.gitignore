@@ -131,3 +131,10 @@
 !/ppo_experiment/results/evaluation/ppo/medium_mixed.json
 !/ppo_experiment/results/evaluation/ppo/long_none.json
 !/ppo_experiment/results/evaluation/ppo/long_mixed.json
+
+!/ppo_experiment/plot_ppo_results.py
+!/ppo_experiment/results/visuals/
+/ppo_experiment/results/visuals/*
+!/ppo_experiment/results/visuals/success_rates.png
+!/ppo_experiment/results/visuals/failure_reasons.png
+!/ppo_experiment/results/visuals/success_counts_table.png
