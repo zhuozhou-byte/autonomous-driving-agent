@@ -1,0 +1,87 @@
+{
+  "driver": "ppo",
+  "expected_episodes": 300,
+  "definition": "Native PPO is_success. Pending and interrupted episodes are not driving failures; success_rate uses completed episodes only.",
+  "total_completed": 300,
+  "total_successes": 226,
+  "scenarios": [
+    {
+      "scenario": "short_none",
+      "expected": 50,
+      "completed": 50,
+      "successes": 44,
+      "failures": 6,
+      "pending": 0,
+      "incomplete": 0,
+      "success_rate": 0.88,
+      "success_count_label": "44/50",
+      "integration_review": 1,
+      "background_review": 0
+    },
+    {
+      "scenario": "short_mixed",
+      "expected": 50,
+      "completed": 50,
+      "successes": 41,
+      "failures": 9,
+      "pending": 0,
+      "incomplete": 0,
+      "success_rate": 0.82,
+      "success_count_label": "41/50",
+      "integration_review": 1,
+      "background_review": 11
+    },
+    {
+      "scenario": "medium_none",
+      "expected": 50,
+      "completed": 50,
+      "successes": 38,
+      "failures": 12,
+      "pending": 0,
+      "incomplete": 0,
+      "success_rate": 0.76,
+      "success_count_label": "38/50",
+      "integration_review": 5,
+      "background_review": 0
+    },
+    {
+      "scenario": "medium_mixed",
+      "expected": 50,
+      "completed": 50,
+      "successes": 37,
+      "failures": 13,
+      "pending": 0,
+      "incomplete": 0,
+      "success_rate": 0.74,
+      "success_count_label": "37/50",
+      "integration_review": 4,
+      "background_review": 10
+    },
+    {
+      "scenario": "long_none",
+      "expected": 50,
+      "completed": 50,
+      "successes": 37,
+      "failures": 13,
+      "pending": 0,
+      "incomplete": 0,
+      "success_rate": 0.74,
+      "success_count_label": "37/50",
+      "integration_review": 4,
+      "background_review": 0
+    },
+    {
+      "scenario": "long_mixed",
+      "expected": 50,
+      "completed": 50,
+      "successes": 29,
+      "failures": 21,
+      "pending": 0,
+      "incomplete": 0,
+      "success_rate": 0.58,
+      "success_count_label": "29/50",
+      "integration_review": 2,
+      "background_review": 22
+    }
+  ]
+}

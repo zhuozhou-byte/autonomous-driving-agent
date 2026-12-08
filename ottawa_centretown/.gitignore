@@ -118,3 +118,16 @@
 /ppo_experiment/routes/*
 !/ppo_experiment/routes/test_routes.json
 !/ppo_experiment/routes/ppo_references.json
+!/ppo_experiment/results/
+/ppo_experiment/results/*
+!/ppo_experiment/results/evaluation/
+/ppo_experiment/results/evaluation/*
+!/ppo_experiment/results/evaluation/summary.json
+!/ppo_experiment/results/evaluation/ppo/
+/ppo_experiment/results/evaluation/ppo/*
+!/ppo_experiment/results/evaluation/ppo/short_none.json
+!/ppo_experiment/results/evaluation/ppo/short_mixed.json
+!/ppo_experiment/results/evaluation/ppo/medium_none.json
+!/ppo_experiment/results/evaluation/ppo/medium_mixed.json
+!/ppo_experiment/results/evaluation/ppo/long_none.json
+!/ppo_experiment/results/evaluation/ppo/long_mixed.json
