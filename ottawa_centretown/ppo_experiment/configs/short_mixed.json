@@ -1,0 +1,9 @@
+{
+  "scenario_name": "short_mixed",
+  "description": "Evaluate short test routes with moderate mixed traffic.",
+  "routes_file": "routes/test_routes.json",
+  "route_group": "short",
+  "traffic": "mixed",
+  "density": "moderate",
+  "seed_base": 61001
+}

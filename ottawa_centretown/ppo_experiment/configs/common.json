@@ -1,0 +1,26 @@
+{
+  "experiment_name": "ottawa_centretown_ppo_experiment",
+  "map_file": "../map/centretown.net.xml",
+  "routes_file": "routes/test_routes.json",
+  "references_file": "routes/ppo_references.json",
+  "results_directory": "results",
+  "models": {
+    "steering": "../../models/ppo_sumo_steering.zip",
+    "speed": "../../models/ppo_traffic_speed.zip"
+  },
+  "scenario": {
+    "day_type": "non_holiday_weekday",
+    "local_time": "12:00"
+  },
+  "routes_per_group": 50,
+  "length_groups_m": {
+    "short": [300, 800],
+    "medium": [800, 1500],
+    "long": [1500, 3000]
+  },
+  "model_sha256": {
+    "steering": "749e24bf33f33522c8bce2e5aa217371bf6e1d51dfe79f11abd12ba6b57010f0",
+    "speed": "b7ef1eb7da539634099ecf2898be64aba34525980a4a6ee9475257ae766f8e6e"
+  },
+  "references_sha256": "702fc80cfbc296443562ceaa600f3ab715548bfae13e3f082ab87c6199fd3730"
+}

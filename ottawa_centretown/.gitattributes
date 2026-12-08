@@ -10,3 +10,9 @@
 /experiments/results/evaluation/*.json -text
 /experiments/results/evaluation/teacher/*.json -text
 /experiments/results/evaluation/sac/*.json -text
+
+/ppo_experiment/*.py -text
+/ppo_experiment/configs/*.json -text
+/ppo_experiment/routes/*.json -text
+/ppo_experiment/results/evaluation/*.json -text
+/ppo_experiment/results/evaluation/ppo/*.json -text
