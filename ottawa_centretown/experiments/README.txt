@@ -1,4 +1,4 @@
-Ottawa Centretown Experiments
+Ottawa Centretown SAC/Teacher Experiments
 
 1. Purpose
 Evaluate the trained SAC policy on an OpenStreetMap-based Ottawa Centretown network without retraining.

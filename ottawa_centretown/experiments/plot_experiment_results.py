@@ -99,7 +99,7 @@ def plot_success_rates(results, output_dir):
 
             for bar, success, total in zip(bars, successes, totals):
                 ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 2,
-                        f"{success}/{total}", ha="center", va="bottom", fontsize=11)
+                        f"{success}/{total}\n{100 * success / total:.0f}%", ha="center", va="bottom", fontsize=11)
 
         ax.set_title("No background traffic" if traffic == "none" else "Mixed traffic", fontsize=13)
         ax.set_xticks(positions, ["Short", "Medium", "Long"])
@@ -170,6 +170,44 @@ def plot_failure_reasons(results, output_dir):
     print(f"Saved: {output_file}")
 
 
+def plot_failure_reasons_by_traffic(results, output_dir):
+    """Compare traffic conditions separately for each driver, keeping all failure flags."""
+    counts, totals = {}, {}
+    for driver in DRIVERS:
+        for traffic in TRAFFIC:
+            episodes = [episode for group in GROUPS for episode in results[(f"{group}_{traffic}", driver)].values()]
+            counts[driver, traffic] = Counter(reason for episode in episodes for reason in set(episode["failures"]))
+            totals[driver, traffic] = len(episodes)
+    reasons = list(FAILURE_LABELS)
+    reasons.extend(sorted(set().union(*(set(c) for c in counts.values())) - set(reasons)))
+    positions, height = np.arange(len(reasons)), 0.34
+    maximum = max((n for counter in counts.values() for n in counter.values()), default=0)
+    fig, axes = plt.subplots(1, 2, figsize=(12, 5.2), sharex=True, sharey=True)
+    traffic_labels = {"none": "No background traffic", "mixed": "Mixed traffic"}
+    for ax, driver in zip(axes, DRIVERS):
+        for index, traffic in enumerate(TRAFFIC):
+            values = [counts[driver, traffic][reason] for reason in reasons]
+            bars = ax.barh(positions + (index - 0.5) * height, values, height,
+                           color=f"C{index}", label=traffic_labels[traffic])
+            ax.bar_label(bars, padding=4, fontsize=10)
+        ax.set_title(LABELS[driver], fontsize=13)
+        ax.set_yticks(positions, [FAILURE_LABELS.get(r, r.replace("_", " ").capitalize()) for r in reasons])
+        ax.set_xlim(0, max(10, maximum * 1.15))
+        ax.set_xlabel("Episodes with each failure flag")
+        ax.grid(axis="x", alpha=0.2)
+        style_axis(ax)
+    axes[0].invert_yaxis()
+    fig.suptitle("Ottawa Centretown — Failure Reasons by Traffic Condition", fontsize=16)
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", bbox_to_anchor=(0.5, 0.085), ncol=2, frameon=False)
+    sizes = "; ".join(f"{LABELS[d]}: no traffic n={totals[d, 'none']}, mixed n={totals[d, 'mixed']}" for d in DRIVERS)
+    fig.text(0.5, 0.015, sizes + "\nNote: An episode may contain more than one failure flag.", ha="center", fontsize=9)
+    fig.tight_layout(rect=[0, 0.17, 1, 0.94])
+    output_file = output_dir / "failure_reasons_by_traffic.png"
+    fig.savefig(output_file, dpi=300, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    print(f"Saved: {output_file}")
+
+
 def main():
     config = read_json(EXPERIMENT_DIR / "configs" / "common.json")
     results_dir = EXPERIMENT_DIR / config["results_directory"]
@@ -181,6 +219,7 @@ def main():
     plt.rcParams.update({"font.size": 11, "font.family": "DejaVu Sans"})
     plot_success_rates(results, output_dir)
     plot_failure_reasons(results, output_dir)
+    plot_failure_reasons_by_traffic(results, output_dir)
 
     total = sum(len(episodes) for episodes in results.values())
     print(f"Checked {total} completed episodes. Original results unchanged.")
